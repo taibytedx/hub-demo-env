@@ -1,0 +1,35 @@
+# Restfox HTTP client preloaded with the "HighByte Lab" workspace (restfox-data/hub-demo),
+# for sending MES-style requests to Intelligence Hub.
+#
+# Run from this folder (mesrequestdemo/):
+#   docker compose up -d --build
+#     With COMPOSE_FILE in .env (compose.yml + compose.join-hub.yml) this joins the
+#     hub stack's network, so requests can reach hub nodes by service name
+#     (e.g. http://highbyteCentralNode:8885/...). Start the hub stack first.
+#   docker compose -f compose.yml up -d --build
+#     Standalone.
+# UI: http://localhost:4004
+#
+# Requests are sent server-side from this container, so URLs resolve on its networks.
+# The workspace folder is bind-mounted: edits and saved responses land in restfox-data/.
+
+name: mesrequestdemo
+
+services:
+  restfox:
+    build: .
+    ports:
+      - "4004:4004"
+    volumes:
+      - ./restfox-data:/app/data
+    networks:
+      - mesnet
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:4004/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+networks:
+  mesnet:

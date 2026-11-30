@@ -1,0 +1,46 @@
+# EUROMAP 77 (OPC 40077) OPC UA simulator.
+#
+# Run from this folder (euromap/):
+#   docker compose up -d --build
+#     Uses COMPOSE_FILE from .env (compose.yml + compose.join-hub.yml) to join the
+#     hub stack's network. Start the hub stack first. Hub endpoint:
+#     opc.tcp://em77sim:4840/em77/
+#   docker compose -f compose.yml up -d --build
+#     Standalone. Browse opc.tcp://localhost:4840/em77/ with UaExpert.
+
+name: euromap
+
+services:
+  em77sim:
+    build: ./em77sim
+    #hostname: em77sim
+    ports:
+      - "4840:4840"   # remove if you don't need host access or 4840 is taken
+    environment:
+      MACHINE_COUNT: 3        # number of IMM instances (IMM_01, IMM_02, ...); the multi-site demo uses one per site
+      SITE_VIEWS: 1           # multi-site demo: IMM_02 / IMM_03 also exposed under Site B / Site C naming rules
+      CYCLE_SECONDS: 3        # simulated machine cycle time (a serialized part every 3 s for the MES context demo)
+      SCRAP_RATE: 0.03        # fraction of cycles counted as bad parts
+      DOWNTIME_CHANCE: 0.02   # per-cycle chance of an interruption (MANUAL + standstill reason)
+      JOB_PARTS: 500          # good parts per job before the next job is set up
+      BOX_PARTS: 50           # parts per box before BoxId changes
+      SETUP_CYCLES: 3         # cycles spent in SETUP at the start of each job
+      TEST_SAMPLE_EVERY: 50   # take one test sample every N cycles
+      LATE_EVENT_CHANCE: 0.1  # chance a CycleParametersEvent is held back (late telemetry); 0 = off
+      LATE_EVENT_DELAY: 45    # seconds a held-back event is delayed; it keeps its original event Time
+      LOG_LEVEL: INFO         # DEBUG lists every variable found in the instance
+      TRACE_REQUESTS: ${TRACE_REQUESTS:-0}  # 1 = log every client Read/Browse (diagnostics)
+      LEGACY_TYPE_DICTIONARIES: 0  # 1 = keep the nodesets' legacy binary type dictionaries
+                                   # (Intelligence Hub can't use them; it then can't decode
+                                   # EUROMAP structures such as ProductionDatasetInformationType)
+    networks:
+      - em77net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost', 4840), 2)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s   # nodeset import takes a few seconds
+
+networks:
+  em77net:

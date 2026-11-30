@@ -1,0 +1,19 @@
+# Attach Restfox to the hub stack's existing network (no changes needed there).
+#
+#   Loaded automatically via COMPOSE_FILE in mesrequestdemo/.env when running
+#   `docker compose up` from mesrequestdemo/.
+#
+# The target network must already exist, so start the hub stack first.
+# The hub stack in the repo root creates `hubdemo_hbnet`.
+# Override with HUB_NETWORK to join a different stack.
+
+services:
+  restfox:
+    networks:
+      - mesnet
+      - hub
+
+networks:
+  hub:
+    external: true
+    name: ${HUB_NETWORK:-hubdemo_hbnet}

@@ -1,0 +1,382 @@
+{
+	"productInfo": {
+		"company": "HighByte",
+		"product": "IntelligenceHub",
+		"version": "4.6.0",
+		"build": "2026.11.18.218",
+		"stage": "Alpha"
+	},
+	"project": {
+		"version": 16,
+		"connections": [
+			{
+				"name": "site_c_scada",
+				"type": "opc.tcp",
+				"tags": [
+					"MultiSite_Local"
+				],
+				"writes": {
+					"flattenModeledValues": false
+				},
+				"writeThrottle": {
+					"enabled": false,
+					"maxBatchSizePerTarget": 1000,
+					"batchDelay": {
+						"duration": 20,
+						"units": "Milliseconds"
+					}
+				},
+				"subscriptions": {
+					"subscriptionRate": {
+						"duration": 1,
+						"units": "Seconds"
+					}
+				},
+				"storeForward": {
+					"enabled": false,
+					"maxEntries": 100,
+					"waitOnFailureInterval": {
+						"duration": 1,
+						"units": "Seconds"
+					}
+				},
+				"settings": {
+					"security": "None",
+					"authentication": {
+						"type": "Anonymous"
+					},
+					"connectTimeoutSeconds": 5,
+					"requestTimeoutMS": 5000,
+					"maxItemsPerRead": 512,
+					"maxItemsPerWrite": 256,
+					"identifierMode": "NodeId",
+					"mcpEnabled": "disabled",
+					"sessionName": "",
+					"host": "em77sim",
+					"port": "4840",
+					"path": ""
+				},
+				"description": "Site C: older machine read through the plant SCADA (hierarchical names, text states, tenths of a second)"
+			}
+		],
+		"inputs": [
+			{
+				"name": "mode",
+				"connection": "site_c_scada",
+				"type": "opc.tcp",
+				"qualifier": {
+					"type": "Tag",
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "5",
+						"identifierType": "String",
+						"value": "SiteC.Press_03.State"
+					},
+					"samplingInterval": {
+						"duration": 0,
+						"units": "Seconds"
+					},
+					"isComplex": false
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "production_status",
+				"connection": "site_c_scada",
+				"type": "opc.tcp",
+				"qualifier": {
+					"type": "Tag",
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "5",
+						"identifierType": "String",
+						"value": "SiteC.Press_03.InProduction"
+					},
+					"samplingInterval": {
+						"duration": 0,
+						"units": "Seconds"
+					},
+					"isComplex": false
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "cycle_time",
+				"connection": "site_c_scada",
+				"type": "opc.tcp",
+				"qualifier": {
+					"type": "Tag",
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "5",
+						"identifierType": "String",
+						"value": "SiteC.Press_03.CycleTime_ds"
+					},
+					"samplingInterval": {
+						"duration": 0,
+						"units": "Seconds"
+					},
+					"isComplex": false
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "avg_cycle_time",
+				"connection": "site_c_scada",
+				"type": "opc.tcp",
+				"qualifier": {
+					"type": "Tag",
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "5",
+						"identifierType": "String",
+						"value": "SiteC.Press_03.AvgCycleTime_ds"
+					},
+					"samplingInterval": {
+						"duration": 0,
+						"units": "Seconds"
+					},
+					"isComplex": false
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "parts_counter",
+				"connection": "site_c_scada",
+				"type": "opc.tcp",
+				"qualifier": {
+					"type": "Tag",
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "5",
+						"identifierType": "String",
+						"value": "SiteC.Press_03.PieceCount"
+					},
+					"samplingInterval": {
+						"duration": 0,
+						"units": "Seconds"
+					},
+					"isComplex": false
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "job",
+				"connection": "site_c_scada",
+				"type": "opc.tcp",
+				"qualifier": {
+					"type": "Tag",
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "5",
+						"identifierType": "String",
+						"value": "SiteC.Press_03.WorkOrder"
+					},
+					"samplingInterval": {
+						"duration": 0,
+						"units": "Seconds"
+					},
+					"isComplex": false
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			}
+		],
+		"modeling": {
+			"models": [],
+			"instances": [
+				{
+					"name": "IMM_Status",
+					"description": "Site C mapping of IMM_03 onto the approved model",
+					"tags": [
+						"MultiSite_Local"
+					],
+					"model": "IMM_Status",
+					"rootValueAs": "Object",
+					"template": {
+						"type": "Off"
+					},
+					"executeMode": "V4",
+					"initExpression": "",
+					"attributes": [
+						{
+							"name": "SiteId",
+							"expression": {
+								"type": "Reference",
+								"reference": {
+									"type": "System",
+									"name": "Variables",
+									"path": "",
+									"source": "site"
+								}
+							}
+						},
+						{
+							"name": "MachineId",
+							"expression": {
+								"type": "Reference",
+								"reference": {
+									"type": "System",
+									"name": "Variables",
+									"path": "",
+									"source": "machineId"
+								}
+							}
+						},
+						{
+							"name": "Mode",
+							"expression": {
+								"type": "JavaScript",
+								"expression": "return {{LookupMap.IMM_Mode}}[{{Connection.site_c_scada.mode}}].mode;"
+							},
+							"defaultValue": "OFF"
+						},
+						{
+							"name": "Producing",
+							"expression": {
+								"type": "Reference",
+								"reference": {
+									"type": "Input",
+									"name": "production_status",
+									"path": "",
+									"params": {},
+									"connectionName": "site_c_scada"
+								}
+							}
+						},
+						{
+							"name": "CycleTime_s",
+							"expression": {
+								"type": "JavaScript",
+								"expression": "return {{Connection.site_c_scada.cycle_time}} / 10;"
+							}
+						},
+						{
+							"name": "PartsCounter",
+							"expression": {
+								"type": "Reference",
+								"reference": {
+									"type": "Input",
+									"name": "parts_counter",
+									"path": "",
+									"params": {},
+									"connectionName": "site_c_scada"
+								}
+							}
+						},
+						{
+							"name": "Job",
+							"expression": {
+								"type": "Reference",
+								"reference": {
+									"type": "Input",
+									"name": "job",
+									"path": "",
+									"params": {},
+									"connectionName": "site_c_scada"
+								}
+							}
+						}
+					],
+					"parameters": {
+						"type": "EmptyParameters"
+					}
+				}
+			]
+		},
+		"lookupMap": [
+			{
+				"name": "IMM_Mode",
+				"description": "Site C: machine mode codes -> standard Mode",
+				"tags": [
+					"MultiSite_Local"
+				],
+				"primaryKey": "code",
+				"source": {
+					"type": "static",
+					"rows": [
+						{
+							"code": "Auto",
+							"mode": "AUTOMATIC"
+						},
+						{
+							"code": "Hand",
+							"mode": "MANUAL"
+						},
+						{
+							"code": "Changeover",
+							"mode": "SETUP"
+						},
+						{
+							"code": "Idle",
+							"mode": "OFF"
+						}
+					]
+				}
+			}
+		],
+		"tags": [
+			{
+				"name": "MultiSite_Model",
+				"description": "Multi-site demo: the approved standard model, owned by Central and synced to the sites"
+			},
+			{
+				"name": "MultiSite_Local",
+				"description": "Multi-site demo: a site's own mapping (connection, inputs, instance); created on the site, never synced"
+			}
+		]
+	}
+}

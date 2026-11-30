@@ -1,0 +1,467 @@
+{
+	"productInfo": {
+		"company": "HighByte",
+		"product": "IntelligenceHub",
+		"version": "4.6.0",
+		"build": "2026.11.6.175",
+		"stage": "Beta"
+	},
+	"project": {
+		"version": 16,
+		"modeling": {
+			"models": [
+				{
+					"name": "PageEntryDataType",
+					"description": "Information on a page that is implemented in the machine control system and shown on the screen of the machine [DataType nsu=http://opcfoundation.org/UA/PlasticsRubber/GeneralTypes/;i=3014]",
+					"tags": [
+						"OPCUA_IMM2MES",
+						"EUROMAP77_Models"
+					],
+					"attributes": [
+						{
+							"attributeType": "Internal",
+							"name": "Id",
+							"nullable": true,
+							"required": true,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							},
+							"description": "Unique identifier defined by manufacturer"
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Title",
+							"nullable": true,
+							"required": true,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							},
+							"description": "Page name"
+						}
+					],
+					"modelVersion": ""
+				},
+				{
+					"name": "TimeZoneDataType",
+					"description": "OPC UA structure TimeZoneDataType [DataType nsu=http://opcfoundation.org/UA/;i=8912]",
+					"tags": [
+						"OPCUA_IMM2MES",
+						"EUROMAP77_Models"
+					],
+					"attributes": [
+						{
+							"attributeType": "Internal",
+							"name": "Offset",
+							"nullable": true,
+							"required": true,
+							"array": false,
+							"internalType": {
+								"variant": "Int16"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "DaylightSavingInOffset",
+							"nullable": true,
+							"required": true,
+							"array": false,
+							"internalType": {
+								"variant": "Boolean"
+							}
+						}
+					],
+					"modelVersion": ""
+				},
+				{
+					"name": "StandstillReasonType",
+					"description": "Description of a standstill reason [DataType nsu=http://opcfoundation.org/UA/PlasticsRubber/GeneralTypes/;i=3015]",
+					"tags": [
+						"OPCUA_IMM2MES",
+						"EUROMAP77_Models"
+					],
+					"attributes": [
+						{
+							"attributeType": "Internal",
+							"name": "Id",
+							"nullable": true,
+							"required": true,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							},
+							"description": "Id of the standstill reason"
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Text",
+							"nullable": true,
+							"required": true,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							},
+							"description": "Text of the standstill reason"
+						},
+						{
+							"attributeType": "Internal",
+							"name": "LockedByMES",
+							"nullable": true,
+							"required": true,
+							"array": false,
+							"internalType": {
+								"variant": "Boolean"
+							},
+							"description": "LockedByMES means that this StandstillReason has been set or modified by the MES and so this may not be changed by the machine"
+						}
+					],
+					"modelVersion": ""
+				},
+				{
+					"name": "ProductionDatasetInformationType",
+					"description": "Information on a production dataset [DataType nsu=http://opcfoundation.org/UA/PlasticsRubber/GeneralTypes/;i=3006]",
+					"tags": [
+						"OPCUA_IMM2MES",
+						"EUROMAP77_Models"
+					],
+					"attributes": [
+						{
+							"attributeType": "Internal",
+							"name": "Name",
+							"nullable": true,
+							"required": true,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							},
+							"description": "Name of the production dataset (=identifier)"
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Description",
+							"nullable": true,
+							"required": true,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							},
+							"description": "Additional description of the production dataset"
+						},
+						{
+							"attributeType": "Internal",
+							"name": "MESId",
+							"nullable": true,
+							"required": true,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							},
+							"description": "Id of the production dataset file assigned by MES"
+						},
+						{
+							"attributeType": "Internal",
+							"name": "CreationTimestamp",
+							"nullable": true,
+							"required": true,
+							"array": false,
+							"internalType": {
+								"variant": "DateTime"
+							},
+							"description": "Time when the production dataset was originally created or saved with a new name"
+						},
+						{
+							"attributeType": "Internal",
+							"name": "LastModificationTimestamp",
+							"nullable": true,
+							"required": true,
+							"array": false,
+							"internalType": {
+								"variant": "DateTime"
+							},
+							"description": "Time of the last modification of the production dataset"
+						},
+						{
+							"attributeType": "Internal",
+							"name": "LastSaveTimestamp",
+							"nullable": true,
+							"required": true,
+							"array": false,
+							"internalType": {
+								"variant": "DateTime"
+							},
+							"description": "Time when the production dataset was saved to the file system of the machine"
+						},
+						{
+							"attributeType": "Internal",
+							"name": "UserName",
+							"nullable": true,
+							"required": true,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							},
+							"description": "Name of the user who has made the last parameter change on the machine"
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Components",
+							"nullable": true,
+							"required": true,
+							"array": true,
+							"internalType": {
+								"variant": "UInt16"
+							},
+							"description": "Informs for which machines information is included in the file"
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Manufacturer",
+							"nullable": true,
+							"required": true,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							},
+							"description": "Manufacturer of the machine from which the production dataset file is generated"
+						},
+						{
+							"attributeType": "Internal",
+							"name": "SerialNumber",
+							"nullable": true,
+							"required": true,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							},
+							"description": "Serial number of the machine from which the production dataset file is generated"
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Model",
+							"nullable": true,
+							"required": true,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							},
+							"description": "Model of the machine from which the production dataset file is generated"
+						},
+						{
+							"attributeType": "Internal",
+							"name": "ControllerName",
+							"nullable": true,
+							"required": true,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							},
+							"description": "Name of Controller of the machine from which the production dataset file is generated"
+						},
+						{
+							"attributeType": "Internal",
+							"name": "UserMachineName",
+							"nullable": true,
+							"required": true,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							},
+							"description": "User machine name of the machine from which the production dataset file is generated"
+						},
+						{
+							"attributeType": "Internal",
+							"name": "LocationName",
+							"nullable": true,
+							"required": true,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							},
+							"description": "Location of the machine from which the production dataset file is generated"
+						},
+						{
+							"attributeType": "Internal",
+							"name": "ProductName",
+							"nullable": true,
+							"required": true,
+							"array": true,
+							"internalType": {
+								"variant": "String"
+							},
+							"description": "Name of the product produced with this production dataset"
+						},
+						{
+							"attributeType": "Internal",
+							"name": "MouldId",
+							"nullable": true,
+							"required": true,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							},
+							"description": "Id of the mould for this production dataset"
+						},
+						{
+							"attributeType": "Internal",
+							"name": "NumCavities",
+							"nullable": true,
+							"required": true,
+							"array": false,
+							"internalType": {
+								"variant": "UInt32"
+							},
+							"description": "Number of cavities of the mould for this production dataset"
+						}
+					],
+					"modelVersion": ""
+				},
+				{
+					"name": "MachineConfigurationType",
+					"description": "Current configuration of the machine",
+					"groupAs": "/opcua_nodeset",
+					"tags": [
+						"EUROMAP77_Models"
+					],
+					"attributes": [
+						{
+							"attributeType": "Internal",
+							"name": "LocationName",
+							"description": "Description of the location of the machine given by the machine operator or OPC client",
+							"nullable": false,
+							"required": true,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Modeled",
+							"name": "PageDirectory",
+							"description": "",
+							"nullable": false,
+							"required": false,
+							"array": true,
+							"model": "PageEntryDataType"
+						},
+						{
+							"attributeType": "Modeled",
+							"name": "TimeZoneOffset",
+							"description": "",
+							"nullable": false,
+							"required": true,
+							"array": false,
+							"model": "TimeZoneDataType"
+						},
+						{
+							"attributeType": "Internal",
+							"name": "UserMachineName",
+							"description": "Description of the machine given by the machine operator or OPC client",
+							"nullable": false,
+							"required": true,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						}
+					],
+					"modelVersion": ""
+				},
+				{
+					"name": "MachineMESConfigurationType",
+					"description": "Current configuration of a machine related to a Manufacturing Execution System (MES)",
+					"groupAs": "/opcua_nodeset",
+					"tags": [
+						"EUROMAP77_Models"
+					],
+					"attributes": [
+						{
+							"attributeType": "Internal",
+							"name": "MESUrl",
+							"description": "URL to display a webpage generated by the MES in a web browser integrated in the machine",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Modeled",
+							"name": "StandstillReasons",
+							"description": "",
+							"nullable": false,
+							"required": true,
+							"array": true,
+							"model": "StandstillReasonType"
+						},
+						{
+							"attributeType": "Internal",
+							"name": "StandstillReasonsLockedByMES",
+							"description": "Indication if the list StandstillReasons has been modified by the MES and may not be changed by the machine",
+							"nullable": false,
+							"required": true,
+							"array": false,
+							"internalType": {
+								"variant": "Boolean"
+							}
+						}
+					],
+					"modelVersion": ""
+				},
+				{
+					"name": "ProductionDatasetStatusType",
+					"description": "Status of a production dataset",
+					"groupAs": "/opcua_nodeset",
+					"tags": [
+						"EUROMAP77_Models"
+					],
+					"attributes": [
+						{
+							"attributeType": "Internal",
+							"name": "Frozen",
+							"description": "Indication if changes on the machine in the production dataset are allowed",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Boolean"
+							}
+						},
+						{
+							"attributeType": "Modeled",
+							"name": "Information",
+							"description": "",
+							"nullable": false,
+							"required": true,
+							"array": false,
+							"model": "ProductionDatasetInformationType"
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Modified",
+							"description": "Indication if the production dataset has been changed after the last storage",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Boolean"
+							}
+						}
+					],
+					"modelVersion": ""
+				}
+			]
+		},
+		"tags": [
+			{
+				"name": "EUROMAP77_Models",
+				"description": "EUROMAP 77 (IMM2MES) and EUROMAP 83 models from the OPC Foundation nodesets"
+			},
+			{
+				"name": "OPCUA_IMM2MES",
+				"description": "Generated from the OPC UA IMM2MES nodeset"
+			}
+		]
+	}
+}

@@ -1,0 +1,22 @@
+{
+    "_type": "request",
+    "method": "POST",
+    "url": "{{hubUrl}}/data/v2/mes/production_context",
+    "headers": [
+        {
+            "name": "Content-Type",
+            "value": "application/json"
+        }
+    ],
+    "body": {
+        "mimeType": "application/json",
+        "text": "{\n    \"EventType\": \"ORDER_STOP\",\n    \"EventTime\": \"now\",\n    \"MachineId\": \"IMM_01\",\n    \"ProductionOrder\": \"PO-1001\",\n    \"Product\": \"\",\n    \"Material\": \"\",\n    \"MaterialLot\": \"\",\n    \"Batch\": \"\",\n    \"Mold\": \"\",\n    \"Recipe\": \"\",\n    \"Shift\": \"\",\n    \"SerialNumberPrefix\": \"\"\n}"
+    },
+    "parameters": [],
+    "authentication": {
+        "type": "bearer",
+        "token": "{{hubApiKey}}"
+    },
+    "pathParameters": [],
+    "sortOrder": 5
+}

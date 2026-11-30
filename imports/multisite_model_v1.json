@@ -1,0 +1,115 @@
+{
+	"productInfo": {
+		"company": "HighByte",
+		"product": "IntelligenceHub",
+		"version": "4.6.0",
+		"build": "2026.11.18.218",
+		"stage": "Alpha"
+	},
+	"project": {
+		"version": 16,
+		"modeling": {
+			"models": [
+				{
+					"name": "IMM_Status",
+					"description": "Approved machine status model (1.0): the company standard every site maps to",
+					"tags": [
+						"MultiSite_Model"
+					],
+					"attributes": [
+						{
+							"attributeType": "Internal",
+							"name": "SiteId",
+							"description": "Site the machine belongs to",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "MachineId",
+							"description": "Machine identifier",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Mode",
+							"description": "AUTOMATIC, MANUAL, SETUP or OFF",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Enum",
+								"enumValues": [
+									"AUTOMATIC",
+									"MANUAL",
+									"SETUP",
+									"OFF"
+								]
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Producing",
+							"description": "True while the machine is producing",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Boolean"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "CycleTime_s",
+							"description": "Last cycle time, seconds",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Real64"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "PartsCounter",
+							"description": "Parts produced in the current job",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Int32"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Job",
+							"description": "Current job on the machine",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						}
+					],
+					"modelVersion": "1.0"
+				}
+			]
+		},
+		"tags": [
+			{
+				"name": "MultiSite_Model",
+				"description": "Multi-site demo: the approved standard model, owned by Central and synced to the sites"
+			}
+		]
+	}
+}

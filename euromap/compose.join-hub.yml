@@ -1,0 +1,20 @@
+# Attach the simulator to another stack's existing network (no changes needed there).
+#
+#   Loaded automatically via COMPOSE_FILE in euromap/.env when running
+#   `docker compose up` from euromap/.
+#
+# The target network must already exist, so start the hub stack first.
+# Compose names networks <project>_<network>; the hub stack in the repo root creates `hubdemo_hbnet`.
+# Override with HUB_NETWORK to join a different stack, e.g. HUB_NETWORK=demo2_hbnet.
+# Hub nodes on that network reach the simulator at opc.tcp://em77sim:4840/em77/
+
+services:
+  em77sim:
+    networks:
+      - em77net
+      - hub
+
+networks:
+  hub:
+    external: true
+    name: ${HUB_NETWORK:-hubdemo_hbnet}

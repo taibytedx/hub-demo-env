@@ -1,0 +1,20 @@
+# Attach the DQ test server to the hub stack's existing network (no changes needed there).
+#
+#   Loaded automatically via COMPOSE_FILE in dataqualitydemo/.env when running
+#   `docker compose up` from dataqualitydemo/.
+#
+# The target network must already exist, so start the hub stack first.
+# The hub stack in the repo root creates `hubdemo_hbnet`.
+# Override with HUB_NETWORK to join a different stack.
+# Hub nodes on that network reach the server at opc.tcp://dqtest:4840/dqtest/
+
+services:
+  dqtest:
+    networks:
+      - dqnet
+      - hub
+
+networks:
+  hub:
+    external: true
+    name: ${HUB_NETWORK:-hubdemo_hbnet}

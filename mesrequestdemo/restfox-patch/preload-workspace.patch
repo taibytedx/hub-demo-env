@@ -1,0 +1,48 @@
+diff --git a/packages/ui/src/store.ts b/packages/ui/src/store.ts
+index 778e4d8..aa5d4db 100644
+--- a/packages/ui/src/store.ts
++++ b/packages/ui/src/store.ts
+@@ -1353,10 +1353,39 @@ export const store = createStore<State>({
+                     }
+                 }
+             } else {
+-                await context.dispatch('createWorkspace', {
+-                    name: 'My Collection',
+-                    setAsActive: true
+-                })
++                // Auto-load a preconfigured demo workspace on first run, so a
++                // freshly opened browser doesn't need a manual "Add Workspace"
++                // step. Falls back to the normal empty local workspace if the
++                // demo folder isn't present (e.g. a plain, non-demo deploy).
++                const demoLocation = '/app/data/hub-demo'
++                let demoExists = false
++                if (import.meta.env.MODE === 'web-standalone') {
++                    try {
++                        const response = await fetch('/api/getWorkspaceAtLocation', {
++                            method: 'POST',
++                            headers: { 'Content-Type': 'application/json' },
++                            body: JSON.stringify({ location: demoLocation, getEnvironments: false })
++                        })
++                        const data = await response.json()
++                        demoExists = response.ok && data.result !== undefined
++                    } catch {
++                        demoExists = false
++                    }
++                }
++
++                if (demoExists) {
++                    await context.dispatch('createWorkspace', {
++                        name: 'HighByte Lab',
++                        _type: 'file',
++                        location: demoLocation,
++                        setAsActive: true
++                    })
++                } else {
++                    await context.dispatch('createWorkspace', {
++                        name: 'My Collection',
++                        setAsActive: true
++                    })
++                }
+ 
+                 if (context.state.activeWorkspace === null) {
+                     throw new Error('activeWorkspace is null')

@@ -1,0 +1,5 @@
+# Files consumed inside Linux containers must keep LF line endings, even on Windows
+# checkouts with core.autocrlf=true (git apply rejects CRLF patches; sh rejects CRLF scripts).
+*.patch     text eol=lf
+*.sh        text eol=lf
+Dockerfile  text eol=lf

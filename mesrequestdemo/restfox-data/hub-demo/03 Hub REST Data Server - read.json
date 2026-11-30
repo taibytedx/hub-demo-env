@@ -1,0 +1,14 @@
+{
+    "_type": "request",
+    "method": "GET",
+    "url": "{{hubUrl}}/data/v1/pipelines",
+    "headers": [],
+    "body": {
+        "mimeType": "No Body"
+    },
+    "sortOrder": 1,
+    "authentication": {
+        "type": "bearer",
+        "token": "{{hubApiKey}}"
+    }
+}

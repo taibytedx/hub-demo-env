@@ -1,0 +1,22 @@
+{
+    "_type": "request",
+    "method": "POST",
+    "url": "{{hubUrl}}/data/v2/mes/production_context",
+    "headers": [
+        {
+            "name": "Content-Type",
+            "value": "application/json"
+        }
+    ],
+    "body": {
+        "mimeType": "application/json",
+        "text": "{\n    \"EventType\": \"ORDER_START\",\n    \"MachineId\": \"IMM_01\",\n    \"EventTime\": \"now\",\n    \"ProductionOrder\": \"PO-1002\",\n    \"Product\": \"Cap-28mm\",\n    \"Material\": \"PP H350FB\",\n    \"MaterialLot\": \"LOT-PP-1187\",\n    \"Batch\": \"B-1002-01\",\n    \"Mold\": \"M-1028\",\n    \"Recipe\": \"Cap-28mm v3\",\n    \"Shift\": \"A\",\n    \"SerialNumberPrefix\": \"IMM01-1002-\"\n}"
+    },
+    "parameters": [],
+    "authentication": {
+        "type": "bearer",
+        "token": "{{hubApiKey}}"
+    },
+    "pathParameters": [],
+    "sortOrder": 6
+}

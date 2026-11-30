@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "highbyte-central": {
+      "type": "http",
+      "url": "http://localhost:48885/central/mcp",
+      "headers": {
+        "Authorization": "Bearer mes.TpmS9LFkBk+bfShxFYIbjE9X61OMM35f8/KQZv0Fj/Q="
+      }
+    }
+  }
+}

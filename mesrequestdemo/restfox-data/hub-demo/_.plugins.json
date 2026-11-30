@@ -1,0 +1,14 @@
+[
+    {
+        "_id": "mesctx-event-time",
+        "name": "EventTime = now",
+        "type": "script",
+        "code": {
+            "pre_request": "// \"EventTime\": \"now\" is replaced with the current time before sending.\n// (Use a fixed ISO timestamp instead to send a backdated MES event.)\nconst body = rf.request.getBody()\nif (body && body.mimeType === 'application/json' && body.text) {\n    try {\n        const payload = JSON.parse(body.text)\n        if (payload.EventTime === 'now') {\n            payload.EventTime = new Date().toISOString()\n            rf.request.setBody({ ...body, text: JSON.stringify(payload, null, 4) })\n        }\n    } catch (e) {}\n}\n",
+            "post_request": ""
+        },
+        "enabled": true,
+        "createdAt": 1795099452422,
+        "updatedAt": 1795099452422
+    }
+]

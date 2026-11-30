@@ -1,0 +1,376 @@
+{
+	"productInfo": {
+		"company": "HighByte",
+		"product": "IntelligenceHub",
+		"version": "4.6.0",
+		"build": "2026.11.18.218",
+		"stage": "Alpha"
+	},
+	"project": {
+		"version": 16,
+		"connections": [
+			{
+				"name": "site_a_imm",
+				"type": "opc.tcp",
+				"tags": [
+					"MultiSite_Local"
+				],
+				"writes": {
+					"flattenModeledValues": false
+				},
+				"writeThrottle": {
+					"enabled": false,
+					"maxBatchSizePerTarget": 1000,
+					"batchDelay": {
+						"duration": 20,
+						"units": "Milliseconds"
+					}
+				},
+				"subscriptions": {
+					"subscriptionRate": {
+						"duration": 1,
+						"units": "Seconds"
+					}
+				},
+				"storeForward": {
+					"enabled": false,
+					"maxEntries": 100,
+					"waitOnFailureInterval": {
+						"duration": 1,
+						"units": "Seconds"
+					}
+				},
+				"settings": {
+					"security": "None",
+					"authentication": {
+						"type": "Anonymous"
+					},
+					"connectTimeoutSeconds": 5,
+					"requestTimeoutMS": 5000,
+					"maxItemsPerRead": 512,
+					"maxItemsPerWrite": 256,
+					"identifierMode": "NodeId",
+					"mcpEnabled": "disabled",
+					"sessionName": "",
+					"host": "em77sim",
+					"port": "4840",
+					"path": ""
+				},
+				"description": "Site A: EUROMAP 77 machine (standard OPC UA interface)"
+			}
+		],
+		"inputs": [
+			{
+				"name": "mode",
+				"connection": "site_a_imm",
+				"type": "opc.tcp",
+				"qualifier": {
+					"type": "Tag",
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "5",
+						"identifierType": "String",
+						"value": "IMM_01.MachineStatus.MachineMode"
+					},
+					"samplingInterval": {
+						"duration": 0,
+						"units": "Seconds"
+					},
+					"isComplex": false
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "production_status",
+				"connection": "site_a_imm",
+				"type": "opc.tcp",
+				"qualifier": {
+					"type": "Tag",
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "5",
+						"identifierType": "String",
+						"value": "IMM_01.MachineMESStatus.ProductionControl.ProductionStatus"
+					},
+					"samplingInterval": {
+						"duration": 0,
+						"units": "Seconds"
+					},
+					"isComplex": false
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "cycle_time",
+				"connection": "site_a_imm",
+				"type": "opc.tcp",
+				"qualifier": {
+					"type": "Tag",
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "5",
+						"identifierType": "String",
+						"value": "IMM_01.Jobs.ActiveJobValues.LastCycleTime"
+					},
+					"samplingInterval": {
+						"duration": 0,
+						"units": "Seconds"
+					},
+					"isComplex": false
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "avg_cycle_time",
+				"connection": "site_a_imm",
+				"type": "opc.tcp",
+				"qualifier": {
+					"type": "Tag",
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "5",
+						"identifierType": "String",
+						"value": "IMM_01.Jobs.ActiveJobValues.AverageCycleTime"
+					},
+					"samplingInterval": {
+						"duration": 0,
+						"units": "Seconds"
+					},
+					"isComplex": false
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "parts_counter",
+				"connection": "site_a_imm",
+				"type": "opc.tcp",
+				"qualifier": {
+					"type": "Tag",
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "5",
+						"identifierType": "String",
+						"value": "IMM_01.Jobs.ActiveJobValues.JobPartsCounter"
+					},
+					"samplingInterval": {
+						"duration": 0,
+						"units": "Seconds"
+					},
+					"isComplex": false
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "job",
+				"connection": "site_a_imm",
+				"type": "opc.tcp",
+				"qualifier": {
+					"type": "Tag",
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "5",
+						"identifierType": "String",
+						"value": "IMM_01.Jobs.ActiveJob.JobName"
+					},
+					"samplingInterval": {
+						"duration": 0,
+						"units": "Seconds"
+					},
+					"isComplex": false
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			}
+		],
+		"modeling": {
+			"models": [],
+			"instances": [
+				{
+					"name": "IMM_Status",
+					"description": "Site A mapping of IMM_01 onto the approved model",
+					"tags": [
+						"MultiSite_Local"
+					],
+					"model": "IMM_Status",
+					"rootValueAs": "Object",
+					"template": {
+						"type": "Off"
+					},
+					"executeMode": "V4",
+					"initExpression": "",
+					"attributes": [
+						{
+							"name": "SiteId",
+							"expression": {
+								"type": "Reference",
+								"reference": {
+									"type": "System",
+									"name": "Variables",
+									"path": "",
+									"source": "site"
+								}
+							}
+						},
+						{
+							"name": "MachineId",
+							"expression": {
+								"type": "Reference",
+								"reference": {
+									"type": "System",
+									"name": "Variables",
+									"path": "",
+									"source": "machineId"
+								}
+							}
+						},
+						{
+							"name": "Mode",
+							"expression": {
+								"type": "JavaScript",
+								"expression": "return {{LookupMap.IMM_Mode}}[{{Connection.site_a_imm.mode}}].mode;"
+							},
+							"defaultValue": "OFF"
+						},
+						{
+							"name": "Producing",
+							"expression": {
+								"type": "JavaScript",
+								"expression": "return {{Connection.site_a_imm.production_status}} === 4;"
+							}
+						},
+						{
+							"name": "CycleTime_s",
+							"expression": {
+								"type": "JavaScript",
+								"expression": "return {{Connection.site_a_imm.cycle_time}} / 1000;"
+							}
+						},
+						{
+							"name": "PartsCounter",
+							"expression": {
+								"type": "Reference",
+								"reference": {
+									"type": "Input",
+									"name": "parts_counter",
+									"path": "",
+									"params": {},
+									"connectionName": "site_a_imm"
+								}
+							}
+						},
+						{
+							"name": "Job",
+							"expression": {
+								"type": "Reference",
+								"reference": {
+									"type": "Input",
+									"name": "job",
+									"path": "",
+									"params": {},
+									"connectionName": "site_a_imm"
+								}
+							}
+						}
+					],
+					"parameters": {
+						"type": "EmptyParameters"
+					}
+				}
+			]
+		},
+		"lookupMap": [
+			{
+				"name": "IMM_Mode",
+				"description": "Site A: machine mode codes -> standard Mode",
+				"tags": [
+					"MultiSite_Local"
+				],
+				"primaryKey": "code",
+				"source": {
+					"type": "static",
+					"rows": [
+						{
+							"code": "1",
+							"mode": "AUTOMATIC"
+						},
+						{
+							"code": "3",
+							"mode": "MANUAL"
+						},
+						{
+							"code": "4",
+							"mode": "SETUP"
+						},
+						{
+							"code": "5",
+							"mode": "OFF"
+						}
+					]
+				}
+			}
+		],
+		"tags": [
+			{
+				"name": "MultiSite_Model",
+				"description": "Multi-site demo: the approved standard model, owned by Central and synced to the sites"
+			},
+			{
+				"name": "MultiSite_Local",
+				"description": "Multi-site demo: a site's own mapping (connection, inputs, instance); created on the site, never synced"
+			}
+		]
+	}
+}

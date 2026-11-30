@@ -1,0 +1,2350 @@
+{
+	"productInfo": {
+		"company": "HighByte",
+		"product": "IntelligenceHub",
+		"version": "4.6.0",
+		"build": "2026.11.18.218",
+		"stage": "Alpha"
+	},
+	"project": {
+		"version": 16,
+		"connections": [
+			{
+				"name": "euromap",
+				"type": "opc.tcp",
+				"tags": [
+					"MesCtx_ProductionContext"
+				],
+				"writes": {
+					"flattenModeledValues": false
+				},
+				"writeThrottle": {
+					"enabled": false,
+					"maxBatchSizePerTarget": 1000,
+					"batchDelay": {
+						"duration": 20,
+						"units": "Milliseconds"
+					}
+				},
+				"subscriptions": {
+					"subscriptionRate": {
+						"duration": 1,
+						"units": "Seconds"
+					}
+				},
+				"storeForward": {
+					"enabled": false,
+					"maxEntries": 100,
+					"waitOnFailureInterval": {
+						"duration": 1,
+						"units": "Seconds"
+					}
+				},
+				"settings": {
+					"security": "None",
+					"authentication": {
+						"type": "Anonymous"
+					},
+					"connectTimeoutSeconds": 5,
+					"requestTimeoutMS": 5000,
+					"maxItemsPerRead": 512,
+					"maxItemsPerWrite": 256,
+					"identifierMode": "NodeId",
+					"mcpEnabled": "disabled",
+					"sessionName": "",
+					"host": "euromap-em77sim-1",
+					"port": "4840",
+					"path": ""
+				}
+			},
+			{
+				"name": "mqtt",
+				"type": "mqtt",
+				"tags": [
+					"MesCtx_ProductionContext"
+				],
+				"writes": {
+					"flattenModeledValues": false
+				},
+				"writeThrottle": {
+					"enabled": false,
+					"maxBatchSizePerTarget": 1000,
+					"batchDelay": {
+						"duration": 20,
+						"units": "Milliseconds"
+					}
+				},
+				"subscriptions": {},
+				"storeForward": {
+					"enabled": false,
+					"maxEntries": 100,
+					"waitOnFailureInterval": {
+						"duration": 1,
+						"units": "Seconds"
+					}
+				},
+				"settings": {
+					"connectionTimeoutSeconds": 10,
+					"keepAliveSeconds": 60,
+					"requestTimeoutMS": 5000,
+					"cleanSession": true,
+					"clientId": "mqtt",
+					"ssl": false,
+					"redundantBrokers": [],
+					"maxInflight": 1000,
+					"inputDiscovery": "",
+					"maxMessagesReceived": 0,
+					"host": "localhost",
+					"port": "1885",
+					"mcpEnabled": "disabled"
+				}
+			},
+			{
+				"name": "mesctx_context",
+				"type": "jdbc.sqlite",
+				"tags": [
+					"MesCtx_ProductionContext"
+				],
+				"writes": {
+					"flattenModeledValues": false
+				},
+				"writeThrottle": {
+					"enabled": false,
+					"maxBatchSizePerTarget": 1000,
+					"batchDelay": {
+						"duration": 20,
+						"units": "Milliseconds"
+					}
+				},
+				"subscriptions": {},
+				"storeForward": {
+					"enabled": false,
+					"maxEntries": 100,
+					"waitOnFailureInterval": {
+						"duration": 1,
+						"units": "Seconds"
+					}
+				},
+				"settings": {
+					"strategy": {
+						"type": "default"
+					},
+					"database": "/usr/local/highbyte/appData/mesctx_context.db"
+				}
+			}
+		],
+		"inputs": [
+			{
+				"name": "IMM_01",
+				"connection": "euromap",
+				"type": "opc.tcp",
+				"qualifier": {
+					"type": "Branch",
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "5",
+						"identifierType": "String",
+						"value": "IMM_01"
+					},
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"maxDepth": 5,
+					"browseVariableNodes": true,
+					"ignoreBadQuality": true,
+					"isComplex": false
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "IMM_01_Jobs_ActiveJobValues_AverageCycleTime",
+				"connection": "euromap",
+				"type": "opc.tcp",
+				"qualifier": {
+					"type": "Tag",
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "5",
+						"identifierType": "String",
+						"value": "IMM_01.Jobs.ActiveJobValues.AverageCycleTime"
+					},
+					"samplingInterval": {
+						"duration": 0,
+						"units": "Seconds"
+					},
+					"isComplex": false
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "IMM_01_Jobs_ActiveJobValues_BoxCycleCounter",
+				"connection": "euromap",
+				"type": "opc.tcp",
+				"qualifier": {
+					"type": "Tag",
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "5",
+						"identifierType": "String",
+						"value": "IMM_01.Jobs.ActiveJobValues.BoxCycleCounter"
+					},
+					"samplingInterval": {
+						"duration": 0,
+						"units": "Seconds"
+					},
+					"isComplex": false
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "IMM_01_ProductionDatasetManagement_ProductionDatasetInPreparationStatus_Information",
+				"connection": "euromap",
+				"type": "opc.tcp",
+				"qualifier": {
+					"type": "Tag",
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "5",
+						"identifierType": "String",
+						"value": "IMM_01.ProductionDatasetManagement.ProductionDatasetInPreparationStatus.Information"
+					},
+					"samplingInterval": {
+						"duration": 0,
+						"units": "Seconds"
+					},
+					"isComplex": false
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "IMM_02",
+				"connection": "euromap",
+				"type": "opc.tcp",
+				"qualifier": {
+					"type": "Branch",
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "5",
+						"identifierType": "String",
+						"value": "IMM_02"
+					},
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"maxDepth": 1,
+					"browseVariableNodes": false,
+					"ignoreBadQuality": false,
+					"isComplex": false
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "em77_cycle_events",
+				"connection": "euromap",
+				"type": "opc.tcp",
+				"qualifier": {
+					"type": "Event",
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "0",
+						"identifierType": "Numeric",
+						"value": "2253"
+					},
+					"filter": [
+						"SourceName",
+						"Time",
+						"ReceiveTime",
+						"Message",
+						"JobName",
+						"JobCycleCounter",
+						"JobPartsCounter",
+						"PartId"
+					]
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "mesctx_context_at",
+				"connection": "mesctx_context",
+				"type": "jdbc.sqlite",
+				"qualifier": {
+					"query": "SELECT * FROM (SELECT * FROM mes_context WHERE MachineId = '{{this.machineId}}' AND EventTime <= '{{this.asOf}}' ORDER BY EventTime DESC, rowid DESC LIMIT 1) WHERE State = 'RUNNING'"
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "inline",
+					"model": {
+						"name": "params",
+						"tags": [],
+						"attributes": [
+							{
+								"attributeType": "Internal",
+								"name": "machineId",
+								"nullable": false,
+								"required": false,
+								"array": false,
+								"defaultValue": "IMM_01",
+								"internalType": {
+									"variant": "String"
+								}
+							},
+							{
+								"attributeType": "Internal",
+								"name": "asOf",
+								"nullable": false,
+								"required": false,
+								"array": false,
+								"defaultValue": "2099-01-01T00:00:00.000Z",
+								"internalType": {
+									"variant": "String"
+								}
+							}
+						],
+						"modelVersion": ""
+					}
+				}
+			},
+			{
+				"name": "mesctx_view_late_parts",
+				"connection": "mesctx_context",
+				"type": "jdbc.sqlite",
+				"qualifier": {
+					"query": "SELECT PartSerial, MachineJob, MachineCycle, EventTime AS MadeAt, ReceivedTime AS ArrivedAt, LateBySeconds, ProductionOrder, Mold, Material, MaterialLot, Batch FROM part_context WHERE MachineId = 'IMM_01' AND Late = 'yes' ORDER BY rowid DESC LIMIT 10"
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "mesctx_view_mes_events",
+				"connection": "mesctx_context",
+				"type": "jdbc.sqlite",
+				"qualifier": {
+					"query": "SELECT EventTime, EventType, ProductionOrder, Mold, State, Flag FROM mes_context WHERE MachineId = 'IMM_01' ORDER BY rowid DESC LIMIT 10"
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "mesctx_view_parts",
+				"connection": "mesctx_context",
+				"type": "jdbc.sqlite",
+				"qualifier": {
+					"query": "SELECT PartSerial, MachineJob, MachineCycle, EventTime, ReceivedTime, Late, LateBySeconds, ProductionOrder, Mold, Material, MaterialLot, Batch, Recipe, Shift FROM part_context WHERE MachineId = 'IMM_01' ORDER BY rowid DESC LIMIT 10"
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			}
+		],
+		"outputs": [],
+		"modeling": {
+			"models": [
+				{
+					"name": "MesCtx_MesRequest",
+					"description": "MES production-context request received on POST /data/v2/mes/production_context",
+					"tags": [
+						"MesCtx_ProductionContext"
+					],
+					"attributes": [
+						{
+							"attributeType": "Internal",
+							"name": "EventType",
+							"description": "ORDER_START, MOLD_CHANGE or ORDER_STOP",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "EventTime",
+							"description": "When the event happened at the MES (UTC ISO 8601, sent by the MES)",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "MachineId",
+							"description": "Machine the event applies to",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "ProductionOrder",
+							"description": "Production order number",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Product",
+							"description": "Product code",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Material",
+							"description": "Material code",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "MaterialLot",
+							"description": "Material lot",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Batch",
+							"description": "Batch number",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Mold",
+							"description": "Mould (tool) id",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Recipe",
+							"description": "Recipe / production dataset",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Shift",
+							"description": "Shift",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "SerialNumberPrefix",
+							"description": "Prefix for the serial numbers of the parts in this order",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						}
+					],
+					"modelVersion": ""
+				},
+				{
+					"name": "MesCtx_Part",
+					"description": "Serialized part with the MES production context valid at the time it was made (one row per part in mesctx_context.part_context)",
+					"tags": [
+						"MesCtx_ProductionContext"
+					],
+					"attributes": [
+						{
+							"attributeType": "Internal",
+							"name": "PartSerial",
+							"description": "Serial prefix of the order + 6-digit parts counter, or (no order)",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "MachineId",
+							"description": "Machine (OPC UA event SourceName)",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "MachineJob",
+							"description": "Machine's own job name (matches the simulator log)",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "MachineCycle",
+							"description": "Cycle number within the machine job (matches the simulator log)",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Int32"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "EventTime",
+							"description": "When the part was made (event Time)",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "ReceivedTime",
+							"description": "When the event reached the Hub (event ReceiveTime)",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Late",
+							"description": "yes when the event arrived more than 5 s after the part was made",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "LateBySeconds",
+							"description": "Seconds between EventTime and ReceivedTime",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Int32"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "ProductionOrder",
+							"description": "Production order (from the order running when the part was made)",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Product",
+							"description": "Product code (from the order running when the part was made)",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Material",
+							"description": "Material code (from the order running when the part was made)",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "MaterialLot",
+							"description": "Material lot (from the order running when the part was made)",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Batch",
+							"description": "Batch number (from the order running when the part was made)",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Mold",
+							"description": "Mould (tool) id (from the order running when the part was made)",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Recipe",
+							"description": "Recipe / production dataset (from the order running when the part was made)",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Shift",
+							"description": "Shift (from the order running when the part was made)",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						}
+					],
+					"modelVersion": ""
+				},
+				{
+					"name": "MesCtx_PartProducedEvent",
+					"description": "Created from payload:\nAnyValue(type=ComplexData, value={\"sourceName\":\"IMM_01\",\"time\":\"2026-11-19T22:15:06.200Z\",\"receiveTime\":\"2026-11-19T22:15:06.200Z\",\"message\":\"IMM_01: cycle 207 of JOB-01-0072\",\"jobName\":\"JOB-01-0072\",\"jobCycleCounter\":207,\"jobPartsCounter\":414,\"partId\":\"JOB-01-0072-000414\"})",
+					"tags": [
+						"MesCtx_ProductionContext"
+					],
+					"attributes": [
+						{
+							"attributeType": "Internal",
+							"name": "sourceName",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "time",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "receiveTime",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "message",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "jobName",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "jobCycleCounter",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Int64"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "jobPartsCounter",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Int64"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "partId",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						}
+					],
+					"modelVersion": ""
+				},
+				{
+					"name": "MesCtx_ProductionContext",
+					"description": "Production context of a machine from an MES event (one row per event in mesctx_context.mes_context)",
+					"tags": [
+						"MesCtx_ProductionContext"
+					],
+					"attributes": [
+						{
+							"attributeType": "Internal",
+							"name": "MachineId",
+							"description": "Machine",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "EventType",
+							"description": "MES event that produced this row: ORDER_START, MOLD_CHANGE or ORDER_STOP",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "EventTime",
+							"description": "When the MES event happened (UTC ISO 8601)",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "ProductionOrder",
+							"description": "Production order",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Product",
+							"description": "Product code",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Material",
+							"description": "Material code",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "MaterialLot",
+							"description": "Material lot",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Batch",
+							"description": "Batch number",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Mold",
+							"description": "Mould (tool) id",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Recipe",
+							"description": "Recipe / production dataset",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Shift",
+							"description": "Shift",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "SerialNumberPrefix",
+							"description": "Prefix for the serial numbers of the parts",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "State",
+							"description": "RUNNING while an order is open, otherwise STOPPED",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "Flag",
+							"description": "MISSING_END_EVENT, MOLD_CHANGE_WITHOUT_ORDER, ORDER_STOP_WITHOUT_START or empty",
+							"nullable": true,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						}
+					],
+					"modelVersion": ""
+				}
+			],
+			"instances": []
+		},
+		"conditions": [],
+		"functions": [],
+		"tags": [
+			{
+				"name": "MesCtx_ProductionContext",
+				"description": "MES context demo: MES requests (order start/stop, mould change) from Restfox and production context on serialized parts from the EUROMAP 77 simulator."
+			}
+		],
+		"pipelines": [
+			{
+				"name": "MesCtx_MesRequests",
+				"description": "MES requests from Restfox (POST /data/v2/mes/production_context): ORDER_START, MOLD_CHANGE and ORDER_STOP update the production context of the machine. An ORDER_START while an order is still running is flagged MISSING_END_EVENT. History is stored in mesctx_context.mes_context.",
+				"tags": [
+					"MesCtx_ProductionContext"
+				],
+				"inputStages": [
+					"MesRequest"
+				],
+				"stages": [
+					{
+						"name": "MesRequest",
+						"display": {
+							"position": {
+								"x": 240,
+								"y": 0
+							}
+						},
+						"description": "Map the MES request onto model MesCtx_MesRequest; normalize EventTime",
+						"config": {
+							"type": ".ModelConfig",
+							"model": "MesCtx_MesRequest",
+							"objectName": "mes_request",
+							"initExpression": "",
+							"attributes": [
+								{
+									"name": "EventType",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.EventType"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "EventTime",
+									"expression": {
+										"type": "JavaScript",
+										"expression": "// One timestamp format for every event: UTC ISO 8601 with milliseconds (e.g. 2026-11-19T15:55:44.407Z).\n// The context lookup compares EventTime as text, so formats must match. \"now\" or missing = server time.\n// Current time from the Hub (new Date() without arguments is not reliable in the expression engine).\n//const now = new Date(System.Internal.DateTime);\n//const t = event.value.EventTime;\n//const d = (!t || t === \"now\") ? now : new Date(t);\n//return isNaN(d.getTime()) ? now.toISOString() : d.toISOString();\nreturn event.value.EventTime;"
+									}
+								},
+								{
+									"name": "MachineId",
+									"expression": {
+										"type": "JavaScript",
+										"expression": "return event.value.MachineId;"
+									}
+								},
+								{
+									"name": "ProductionOrder",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.ProductionOrder"
+									}
+								},
+								{
+									"name": "Product",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.Product"
+									}
+								},
+								{
+									"name": "Material",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.Material"
+									}
+								},
+								{
+									"name": "MaterialLot",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.MaterialLot"
+									}
+								},
+								{
+									"name": "Batch",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.Batch"
+									}
+								},
+								{
+									"name": "Mold",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.Mold"
+									}
+								},
+								{
+									"name": "Recipe",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.Recipe"
+									}
+								},
+								{
+									"name": "Shift",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.Shift"
+									}
+								},
+								{
+									"name": "SerialNumberPrefix",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.SerialNumberPrefix"
+									}
+								}
+							],
+							"expandArray": false
+						},
+						"outputs": [
+							"CurrentContext"
+						]
+					},
+					{
+						"name": "ChangeMold",
+						"display": {
+							"position": {
+								"x": 1590,
+								"y": 0
+							}
+						},
+						"description": "Mould change: same order, new mould (flag MOLD_CHANGE_WITHOUT_ORDER if no order is running)",
+						"config": {
+							"type": ".ModelConfig",
+							"model": "MesCtx_ProductionContext",
+							"objectName": "production_context",
+							"initExpression": "",
+							"attributes": [
+								{
+									"name": "MachineId",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.MachineId"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "EventType",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.EventType"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "EventTime",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.EventTime"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "ProductionOrder",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.context[0].ProductionOrder"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "Product",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.context[0].Product"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "Material",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.context[0].Material"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "MaterialLot",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.context[0].MaterialLot"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "Batch",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.context[0].Batch"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "Mold",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.Mold"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "Recipe",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.context[0].Recipe"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "Shift",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.context[0].Shift"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "SerialNumberPrefix",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.context[0].SerialNumberPrefix"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "State",
+									"expression": {
+										"type": "JavaScript",
+										"expression": "return event.value.context ? \"RUNNING\" : \"STOPPED\";"
+									}
+								},
+								{
+									"name": "Flag",
+									"expression": {
+										"type": "JavaScript",
+										"expression": "return event.value.context ? \"\" : \"MOLD_CHANGE_WITHOUT_ORDER\";"
+									}
+								}
+							],
+							"expandArray": false
+						},
+						"outputs": [
+							"Return",
+							"StoreContext"
+						]
+					},
+					{
+						"name": "CurrentContext",
+						"display": {
+							"position": {
+								"x": 690,
+								"y": 0
+							}
+						},
+						"description": "Order running on the machine right now. Read failure (mes_context not created yet on a new runtime) = no order, so the first request still reaches StoreContext, which creates the table",
+						"config": {
+							"type": ".MergeReadConfig",
+							"failureOutputs": [
+								"EventType"
+							],
+							"keyReferences": [
+								{
+									"location": "child",
+									"key": "context",
+									"reference": {
+										"type": "Input",
+										"name": "mesctx_context_at",
+										"path": "",
+										"params": {
+											"machineId": "{{event.value.MachineId}}",
+											"asOf": "{{event.value.EventTime}}"
+										},
+										"connectionName": "mesctx_context"
+									}
+								}
+							],
+							"inputValueLocation": "inline",
+							"inputValueKey": ""
+						},
+						"outputs": [
+							"EventType"
+						]
+					},
+					{
+						"name": "EventType",
+						"display": {
+							"position": {
+								"x": 1140,
+								"y": 0
+							}
+						},
+						"description": "Which MES event?",
+						"config": {
+							"type": ".SwitchConfig",
+							"switchCases": [
+								{
+									"expression": "return event.value.EventType === \"ORDER_START\";",
+									"outputs": [
+										"StartOrder"
+									],
+									"description": "ORDER_START"
+								},
+								{
+									"expression": "return event.value.EventType === \"MOLD_CHANGE\";",
+									"outputs": [
+										"ChangeMold"
+									],
+									"description": "MOLD_CHANGE"
+								},
+								{
+									"expression": "return event.value.EventType === \"ORDER_STOP\";",
+									"outputs": [
+										"StopOrder"
+									],
+									"description": "ORDER_STOP"
+								}
+							]
+						},
+						"outputs": []
+					},
+					{
+						"name": "Return",
+						"display": {
+							"position": {
+								"x": 2040,
+								"y": -67
+							}
+						},
+						"description": "Response to the MES",
+						"config": {
+							"type": ".ReturnConfig"
+						},
+						"outputs": []
+					},
+					{
+						"name": "StopOrder",
+						"display": {
+							"position": {
+								"x": 1590,
+								"y": 157
+							}
+						},
+						"description": "Order stop: keep the order's context, state STOPPED (flag ORDER_STOP_WITHOUT_START if no order is running)",
+						"config": {
+							"type": ".ModelConfig",
+							"model": "MesCtx_ProductionContext",
+							"objectName": "production_context",
+							"initExpression": "",
+							"attributes": [
+								{
+									"name": "MachineId",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.MachineId"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "EventType",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.EventType"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "EventTime",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.EventTime"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "ProductionOrder",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.ProductionOrder"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "Product",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.context[0].Product"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "Material",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.context[0].Material"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "MaterialLot",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.context[0].MaterialLot"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "Batch",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.context[0].Batch"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "Mold",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.context[0].Mold"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "Recipe",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.context[0].Recipe"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "Shift",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.context[0].Shift"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "SerialNumberPrefix",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.context[0].SerialNumberPrefix"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "State",
+									"expression": {
+										"type": "JavaScript",
+										"expression": "return \"STOPPED\";"
+									}
+								},
+								{
+									"name": "Flag",
+									"expression": {
+										"type": "JavaScript",
+										"expression": "return event.value.context ? \"\" : \"ORDER_STOP_WITHOUT_START\";"
+									}
+								}
+							],
+							"expandArray": false
+						},
+						"outputs": [
+							"Return",
+							"StoreContext"
+						]
+					},
+					{
+						"name": "StoreContext",
+						"display": {
+							"position": {
+								"x": 2040,
+								"y": 67
+							}
+						},
+						"description": "Context history",
+						"config": {
+							"type": ".DynamicWriteConfig",
+							"failureOutputs": [],
+							"connectionReference": "{{Connection.mesctx_context}}",
+							"eventPath": "",
+							"connectionType": "jdbc.sqlite",
+							"qualifier": {
+								"writeType": "insert",
+								"createOption": "create_and_update",
+								"breakupArrays": false,
+								"tableCacheInterval": {
+									"duration": 1,
+									"units": "Hours"
+								},
+								"table": "mes_context",
+								"whereColumn": "",
+								"logAsJSON": false
+							},
+							"qualifierExpression": "",
+							"writeReturn": "ignore"
+						},
+						"outputs": []
+					},
+					{
+						"name": "StartOrder",
+						"display": {
+							"position": {
+								"x": 1590,
+								"y": -157
+							}
+						},
+						"description": "New order: context from the request (flag MISSING_END_EVENT if the previous order is still running)",
+						"config": {
+							"type": ".ModelConfig",
+							"model": "MesCtx_ProductionContext",
+							"objectName": "production_context",
+							"initExpression": "",
+							"attributes": [
+								{
+									"name": "MachineId",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.MachineId"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "EventType",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.EventType"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "EventTime",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.EventTime"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "ProductionOrder",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.ProductionOrder"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "Product",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.Product"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "Material",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.Material"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "MaterialLot",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.MaterialLot"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "Batch",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.Batch"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "Mold",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.Mold"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "Recipe",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.Recipe"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "Shift",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.Shift"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "SerialNumberPrefix",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.SerialNumberPrefix"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "State",
+									"expression": {
+										"type": "JavaScript",
+										"expression": "return \"RUNNING\";"
+									}
+								},
+								{
+									"name": "Flag",
+									"expression": {
+										"type": "JavaScript",
+										"expression": "return event.value.context ? \"MISSING_END_EVENT: order \" + event.value.context[0].ProductionOrder + \" was never stopped\" : \"\";"
+									}
+								}
+							],
+							"expandArray": false
+						},
+						"outputs": [
+							"Return",
+							"Switch",
+							"StoreContext"
+						]
+					},
+					{
+						"name": "Switch",
+						"display": {
+							"position": {
+								"x": 1948,
+								"y": -278
+							}
+						},
+						"description": "",
+						"config": {
+							"type": ".SwitchConfig",
+							"switchCases": [
+								{
+									"expression": "return Boolean(event.value.Flag)",
+									"outputs": [
+										"Error"
+									],
+									"description": "Value Is True"
+								},
+								{
+									"expression": "return true",
+									"outputs": [],
+									"description": "Default"
+								}
+							]
+						},
+						"outputs": []
+					},
+					{
+						"name": "Error",
+						"display": {
+							"position": {
+								"x": 2389,
+								"y": -264
+							}
+						},
+						"description": "",
+						"config": {
+							"type": ".ErrorConfig",
+							"errorMessage": "{{event.value}}"
+						},
+						"outputs": []
+					}
+				],
+				"trackActivity": true,
+				"queueSize": 10000,
+				"triggers": [],
+				"errorHandler": {
+					"type": "default"
+				}
+			},
+			{
+				"name": "MesCtx_PartContext",
+				"description": "Adds MES production context to every serialized part from the EUROMAP simulator, matched at the part's event time, and stores it in mesctx_context.part_context. The SizedBuffers (window 1) are replay tooling: they pass every event through unchanged.",
+				"tags": [
+					"MesCtx_ProductionContext"
+				],
+				"inputStages": [
+					"ModelValidation"
+				],
+				"stages": [
+					{
+						"name": "StorePart",
+						"display": {
+							"position": {
+								"x": 4740,
+								"y": 0
+							}
+						},
+						"description": "Contextualized parts",
+						"config": {
+							"type": ".DynamicWriteConfig",
+							"failureOutputs": [],
+							"connectionReference": "{{Connection.mesctx_context}}",
+							"eventPath": "",
+							"connectionType": "jdbc.sqlite",
+							"qualifier": {
+								"writeType": "insert",
+								"createOption": "create_and_update",
+								"breakupArrays": false,
+								"tableCacheInterval": {
+									"duration": 1,
+									"units": "Hours"
+								},
+								"table": "part_context",
+								"whereColumn": "",
+								"logAsJSON": false
+							},
+							"qualifierExpression": "",
+							"writeReturn": "ignore"
+						},
+						"outputs": []
+					},
+					{
+						"name": "_dearray2",
+						"display": {
+							"position": {
+								"x": 2940,
+								"y": -45
+							}
+						},
+						"description": "Unwrap the buffer's one-event window",
+						"config": {
+							"type": ".JavaScriptTransformConfig",
+							"transformExpression": "stage.setValue(event.value[0]);"
+						},
+						"outputs": [
+							"IsPart"
+						]
+					},
+					{
+						"name": "Check_IMM_Num",
+						"display": {
+							"position": {
+								"x": 690,
+								"y": 0
+							}
+						},
+						"description": "Demo machine only",
+						"config": {
+							"type": ".SwitchConfig",
+							"switchCases": [
+								{
+									"expression": "return event.value.sourceName === \"IMM_01\";",
+									"outputs": [
+										"_ReplayIMM"
+									],
+									"description": "IMM_01 (the demo machine)"
+								},
+								{
+									"expression": "return true;",
+									"outputs": [],
+									"description": "Other machines: not stored"
+								}
+							]
+						},
+						"outputs": []
+					},
+					{
+						"name": "_ReplayIMM",
+						"display": {
+							"position": {
+								"x": 1140,
+								"y": 0
+							}
+						},
+						"description": "Replay tooling: every IMM_01 event",
+						"config": {
+							"type": ".SizedBufferConfig",
+							"windowExpression": "",
+							"windowSize": 1,
+							"timeout": {
+								"duration": 0,
+								"units": "Seconds"
+							}
+						},
+						"outputs": [
+							"_dearray1"
+						]
+					},
+					{
+						"name": "_ReplayLate",
+						"display": {
+							"position": {
+								"x": 2490,
+								"y": -45
+							}
+						},
+						"description": "Replay tooling: late events only",
+						"config": {
+							"type": ".SizedBufferConfig",
+							"windowExpression": "",
+							"windowSize": 1,
+							"timeout": {
+								"duration": 0,
+								"units": "Seconds"
+							}
+						},
+						"outputs": [
+							"_dearray2"
+						]
+					},
+					{
+						"name": "_dearray1",
+						"display": {
+							"position": {
+								"x": 1590,
+								"y": 0
+							}
+						},
+						"description": "Unwrap the buffer's one-event window",
+						"config": {
+							"type": ".JavaScriptTransformConfig",
+							"transformExpression": "stage.setValue(event.value[0]);"
+						},
+						"outputs": [
+							"CheckLate"
+						]
+					},
+					{
+						"name": "Part",
+						"display": {
+							"position": {
+								"x": 4290,
+								"y": 0
+							}
+						},
+						"description": "Part + order context: plain references to event.value.* and event.value.context[0].*",
+						"config": {
+							"type": ".ModelConfig",
+							"model": "MesCtx_Part",
+							"objectName": "part",
+							"initExpression": "",
+							"attributes": [
+								{
+									"name": "PartSerial",
+									"expression": {
+										"type": "JavaScript",
+										"expression": "return event.value.context ? event.value.context[0].SerialNumberPrefix + (\"000000\" + event.value.jobPartsCounter).slice(-6) : \"(no order)\";"
+									}
+								},
+								{
+									"name": "MachineId",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.sourceName"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "MachineJob",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.jobName"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "MachineCycle",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.jobCycleCounter"
+									},
+									"defaultValue": 0
+								},
+								{
+									"name": "EventTime",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.time"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "ReceivedTime",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.receiveTime"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "Late",
+									"expression": {
+										"type": "JavaScript",
+										"expression": "return Date.parse(event.value.receiveTime) - Date.parse(event.value.time) > 5000 ? \"yes\" : \"no\";"
+									}
+								},
+								{
+									"name": "LateBySeconds",
+									"expression": {
+										"type": "JavaScript",
+										"expression": "return Math.round((Date.parse(event.value.receiveTime) - Date.parse(event.value.time)) / 1000);"
+									}
+								},
+								{
+									"name": "ProductionOrder",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.context[0].ProductionOrder"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "Product",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.context[0].Product"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "Material",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.context[0].Material"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "MaterialLot",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.context[0].MaterialLot"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "Batch",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.context[0].Batch"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "Mold",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.context[0].Mold"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "Recipe",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.context[0].Recipe"
+									},
+									"defaultValue": ""
+								},
+								{
+									"name": "Shift",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.context[0].Shift"
+									},
+									"defaultValue": ""
+								}
+							],
+							"expandArray": false
+						},
+						"outputs": [
+							"WriteNew",
+							"StorePart"
+						]
+					},
+					{
+						"name": "IsPart",
+						"display": {
+							"position": {
+								"x": 3390,
+								"y": 0
+							}
+						},
+						"description": "Part produced?",
+						"config": {
+							"type": ".SwitchConfig",
+							"switchCases": [
+								{
+									"expression": "return event.value.jobPartsCounter !== undefined;",
+									"outputs": [
+										"ContextAtEventTime"
+									],
+									"description": "Cycle (part) event"
+								},
+								{
+									"expression": "return true;",
+									"outputs": [],
+									"description": "Other events"
+								}
+							]
+						},
+						"outputs": []
+					},
+					{
+						"name": "CheckLate",
+						"display": {
+							"position": {
+								"x": 2040,
+								"y": 0
+							}
+						},
+						"description": "Late event?",
+						"config": {
+							"type": ".SwitchConfig",
+							"switchCases": [
+								{
+									"expression": "return Date.parse(event.value.receiveTime) - Date.parse(event.value.time) > 5000;",
+									"outputs": [
+										"_ReplayLate"
+									],
+									"description": "Late: arrived more than 5 s after it happened"
+								},
+								{
+									"expression": "return true;",
+									"outputs": [
+										"IsPart"
+									],
+									"description": "On time"
+								}
+							]
+						},
+						"outputs": []
+					},
+					{
+						"name": "ContextAtEventTime",
+						"display": {
+							"position": {
+								"x": 3840,
+								"y": 0
+							}
+						},
+						"description": "Order running on the machine when the part was made (asOf = the event's time, not its arrival). Read failure (part_context/mes_context not created yet) = no order",
+						"config": {
+							"type": ".MergeReadConfig",
+							"failureOutputs": [
+								"Part"
+							],
+							"keyReferences": [
+								{
+									"location": "child",
+									"key": "context",
+									"reference": {
+										"type": "Input",
+										"name": "mesctx_context_at",
+										"path": "",
+										"params": {
+											"machineId": "{{event.value.sourceName}}",
+											"asOf": "{{event.value.time}}"
+										},
+										"connectionName": "mesctx_context"
+									}
+								}
+							],
+							"inputValueLocation": "inline",
+							"inputValueKey": ""
+						},
+						"outputs": [
+							"Part"
+						]
+					},
+					{
+						"name": "ModelValidation",
+						"display": {
+							"position": {
+								"x": 240,
+								"y": 0
+							}
+						},
+						"description": "",
+						"config": {
+							"type": ".ModelValidationConfig",
+							"failureOutputs": [],
+							"models": [
+								"MesCtx_PartProducedEvent"
+							],
+							"additionalProperties": "fail"
+						},
+						"outputs": [
+							"Check_IMM_Num"
+						]
+					},
+					{
+						"name": "WriteNew",
+						"display": {
+							"position": {
+								"x": 4738,
+								"y": 149
+							}
+						},
+						"description": "",
+						"config": {
+							"type": ".DynamicWriteConfig",
+							"failureOutputs": [],
+							"connectionReference": "{{Connection.mqtt}}",
+							"eventPath": "",
+							"connectionType": "mqtt",
+							"qualifier": {
+								"topic": "MesCtx_PartContext/{{event.value.MachineId}}/Late/{{this.Late}}",
+								"qos": 0,
+								"namedRoot": false,
+								"retained": false,
+								"breakupArrays": false
+							},
+							"qualifierExpression": "",
+							"writeReturn": "ignore"
+						},
+						"outputs": []
+					}
+				],
+				"trackActivity": true,
+				"queueSize": 10000,
+				"triggers": [
+					{
+						"name": "PartProduced",
+						"display": {
+							"position": {
+								"x": -450,
+								"y": 0
+							}
+						},
+						"description": "",
+						"config": {
+							"type": ".TriggerEvent",
+							"enabled": true,
+							"reference": {
+								"type": "Input",
+								"name": "em77_cycle_events",
+								"path": "",
+								"params": {},
+								"connectionName": "euromap"
+							},
+							"outputMode": "ALL"
+						}
+					}
+				],
+				"errorHandler": {
+					"type": "default"
+				}
+			}
+		],
+		"namespace": [],
+		"lookupMap": [],
+		"servers": {
+			"i3x": {
+				"historyReadPipeline": {
+					"type": "Empty"
+				},
+				"writePipeline": {
+					"type": "Empty"
+				}
+			},
+			"mcp": {
+				"tools": []
+			},
+			"rest": {
+				"endpoints": [
+					{
+						"name": "mesctx_mes_production_context",
+						"description": "MES requests: ORDER_START, MOLD_CHANGE, ORDER_STOP",
+						"tags": [
+							"MesCtx_ProductionContext"
+						],
+						"path": "/mes/production_context",
+						"method": "POST",
+						"pipelineReference": {
+							"type": "Pipeline",
+							"name": "MesCtx_MesRequests",
+							"path": "",
+							"params": {}
+						},
+						"enabled": true,
+						"parameters": {
+							"type": "inline",
+							"model": {
+								"name": "params",
+								"tags": [],
+								"attributes": [
+									{
+										"attributeType": "Internal",
+										"name": "EventType",
+										"nullable": true,
+										"required": false,
+										"array": false,
+										"internalType": {
+											"variant": "Any"
+										}
+									},
+									{
+										"attributeType": "Internal",
+										"name": "EventTime",
+										"nullable": true,
+										"required": false,
+										"array": false,
+										"internalType": {
+											"variant": "Any"
+										}
+									},
+									{
+										"attributeType": "Internal",
+										"name": "MachineId",
+										"nullable": true,
+										"required": false,
+										"array": false,
+										"internalType": {
+											"variant": "Any"
+										}
+									},
+									{
+										"attributeType": "Internal",
+										"name": "ProductionOrder",
+										"nullable": true,
+										"required": false,
+										"array": false,
+										"internalType": {
+											"variant": "Any"
+										}
+									},
+									{
+										"attributeType": "Internal",
+										"name": "Product",
+										"nullable": true,
+										"required": false,
+										"array": false,
+										"internalType": {
+											"variant": "Any"
+										}
+									},
+									{
+										"attributeType": "Internal",
+										"name": "Material",
+										"nullable": true,
+										"required": false,
+										"array": false,
+										"internalType": {
+											"variant": "Any"
+										}
+									},
+									{
+										"attributeType": "Internal",
+										"name": "MaterialLot",
+										"nullable": true,
+										"required": false,
+										"array": false,
+										"internalType": {
+											"variant": "Any"
+										}
+									},
+									{
+										"attributeType": "Internal",
+										"name": "Batch",
+										"nullable": true,
+										"required": false,
+										"array": false,
+										"internalType": {
+											"variant": "Any"
+										}
+									},
+									{
+										"attributeType": "Internal",
+										"name": "Mold",
+										"nullable": true,
+										"required": false,
+										"array": false,
+										"internalType": {
+											"variant": "Any"
+										}
+									},
+									{
+										"attributeType": "Internal",
+										"name": "Recipe",
+										"nullable": true,
+										"required": false,
+										"array": false,
+										"internalType": {
+											"variant": "Any"
+										}
+									},
+									{
+										"attributeType": "Internal",
+										"name": "Shift",
+										"nullable": true,
+										"required": false,
+										"array": false,
+										"internalType": {
+											"variant": "Any"
+										}
+									},
+									{
+										"attributeType": "Internal",
+										"name": "SerialNumberPrefix",
+										"nullable": true,
+										"required": false,
+										"array": false,
+										"internalType": {
+											"variant": "Any"
+										}
+									}
+								],
+								"modelVersion": ""
+							}
+						}
+					}
+				]
+			}
+		}
+	},
+	"network": {
+		"groups": [],
+		"hubs": []
+	}
+}

@@ -1,0 +1,22 @@
+# local secrets / per-machine settings
+.env
+.claude/
+
+# local scratch: old/backup files kept out of the repo
+ignore/
+
+# local Restfox clone (the image clones upstream at a pinned commit and applies
+# mesrequestdemo/restfox-patch/ instead)
+mesrequestdemo/restfox-src/
+
+# Restfox response history: saved responses include request headers (Bearer tokens)
+mesrequestdemo/restfox-data/**/*.responses.json
+
+# Python
+__pycache__/
+*.pyc
+
+# editor / OS clutter
+.vscode/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,251 @@
+{
+	"productInfo": {
+		"company": "HighByte",
+		"product": "IntelligenceHub",
+		"version": "4.5.5",
+		"build": "2026.11.3.3",
+		"stage": "Release"
+	},
+	"project": {
+		"version": 15,
+		"connections": [
+			{
+				"name": "euromap",
+				"uri": "opc.tcp://euromap-em77sim-1:4840",
+				"tags": [
+					"EUROMAP77_Validation"
+				],
+				"writes": {
+					"flattenModeledValues": false
+				},
+				"writeThrottle": {
+					"enabled": false,
+					"maxBatchSizePerTarget": 1000,
+					"batchDelay": {
+						"duration": 20,
+						"units": "Milliseconds"
+					}
+				},
+				"subscriptions": {
+					"subscriptionRate": {
+						"duration": 1,
+						"units": "Seconds"
+					}
+				},
+				"storeForward": {
+					"enabled": false,
+					"maxEntries": 100,
+					"waitOnFailureInterval": {
+						"duration": 1,
+						"units": "Seconds"
+					}
+				},
+				"settings": {
+					"security": "None",
+					"authentication": {
+						"type": "Anonymous"
+					},
+					"connectTimeoutSeconds": 5,
+					"requestTimeoutMS": 5000,
+					"maxItemsPerRead": 512,
+					"maxItemsPerWrite": 256,
+					"identifierMode": "NodeId",
+					"mcpEnabled": "disabled"
+				}
+			}
+		],
+		"inputs": [
+			{
+				"name": "IMM_01",
+				"connection": "euromap",
+				"type": "opc.tcp",
+				"qualifier": {
+					"type": "Branch",
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "5",
+						"identifierType": "String",
+						"value": "IMM_01"
+					},
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"maxDepth": 4,
+					"browseVariableNodes": false,
+					"ignoreBadQuality": true,
+					"isComplex": false
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "IMM_02",
+				"connection": "euromap",
+				"type": "opc.tcp",
+				"qualifier": {
+					"type": "Branch",
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "5",
+						"identifierType": "String",
+						"value": "IMM_02"
+					},
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"maxDepth": 1,
+					"browseVariableNodes": false,
+					"ignoreBadQuality": false,
+					"isComplex": false
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			}
+		],
+		"outputs": [],
+		"modeling": {
+			"models": [],
+			"instances": []
+		},
+		"conditions": [],
+		"functions": [],
+		"tags": [
+			{
+				"name": "EUROMAP77_Validation",
+				"description": "Model validation of the EUROMAP 77 simulator against IMM_MES_InterfaceType"
+			}
+		],
+		"pipelines": [
+			{
+				"name": "validate_euromapp7",
+				"tags": [
+					"EUROMAP77_Validation"
+				],
+				"inputStages": [
+					"Read"
+				],
+				"stages": [
+					{
+						"name": "Read",
+						"display": {
+							"position": {
+								"x": 268,
+								"y": 11
+							}
+						},
+						"description": "",
+						"config": {
+							"type": ".ReadConfig",
+							"failureOutputs": [],
+							"reference": {
+								"type": "Input",
+								"name": "IMM_01",
+								"path": "",
+								"params": {},
+								"connectionName": "euromap"
+							},
+							"handleGoodNoData": false,
+							"goodNoDataOutputs": []
+						},
+						"outputs": [
+							"ModelValidation"
+						]
+					},
+					{
+						"name": "ModelValidation",
+						"display": {
+							"position": {
+								"x": 744,
+								"y": 14
+							}
+						},
+						"description": "",
+						"config": {
+							"type": ".ModelValidationConfig",
+							"failureOutputs": [
+								"JavaScript_1"
+							],
+							"models": [
+								"IMM_MES_InterfaceType"
+							],
+							"additionalProperties": "allow"
+						},
+						"outputs": [
+							"JavaScript"
+						]
+					},
+					{
+						"name": "JavaScript",
+						"display": {
+							"position": {
+								"x": 1194,
+								"y": -61
+							}
+						},
+						"description": "",
+						"config": {
+							"type": ".JavaScriptTransformConfig",
+							"transformExpression": "stage.setValue(event.value);"
+						},
+						"outputs": []
+					},
+					{
+						"name": "JavaScript_1",
+						"display": {
+							"position": {
+								"x": 1194,
+								"y": 89
+							}
+						},
+						"description": "",
+						"config": {
+							"type": ".JavaScriptTransformConfig",
+							"transformExpression": "stage.setValue(event.value);"
+						},
+						"outputs": []
+					}
+				],
+				"trackActivity": false,
+				"queueSize": 10000,
+				"triggers": [],
+				"errorHandler": {
+					"type": "default"
+				}
+			}
+		],
+		"namespace": [],
+		"lookupMap": [],
+		"servers": {
+			"i3x": {
+				"historyReadPipeline": {
+					"type": "Empty"
+				},
+				"writePipeline": {
+					"type": "Empty"
+				}
+			}
+		}
+	},
+	"network": {
+		"groups": [],
+		"hubs": []
+	}
+}

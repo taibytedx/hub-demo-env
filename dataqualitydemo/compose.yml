@@ -1,0 +1,29 @@
+# OPC UA data quality test server (faults on a 120 s cycle: quality, format, range,
+# rate of change, frozen, gap, duplicate).
+#
+# Run from this folder (dataqualitydemo/):
+#   docker compose up -d --build
+#     With COMPOSE_FILE in .env (compose.yml + compose.join-hub.yml) this joins the
+#     hub stack's network. Start the hub stack first. Hub endpoint:
+#     opc.tcp://dqtest:4840/dqtest/
+#   docker compose -f compose.yml up -d --build
+#     Standalone. Browse opc.tcp://localhost:4841/dqtest/ with UaExpert.
+
+name: dataqualitydemo
+
+services:
+  dqtest:
+    build: .
+    ports:
+      - "4841:4840"   # host 4841, since em77sim already publishes 4840
+    networks:
+      - dqnet
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost', 4840), 2)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+networks:
+  dqnet:

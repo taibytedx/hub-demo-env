@@ -1,0 +1,3543 @@
+{
+	"productInfo": {
+		"company": "HighByte",
+		"product": "IntelligenceHub",
+		"version": "4.5.5",
+		"build": "2026.11.3.3",
+		"stage": "Release"
+	},
+	"project": {
+		"version": 15,
+		"connections": [
+			{
+				"name": "opc",
+				"uri": "opc.tcp://opcua-host:49320",
+				"tags": [
+					"starter_solution",
+					"AbstractedPipeline",
+					"InfluxTagsEmpty",
+					"EventOpcToMqtt",
+					"_testMetricValidation",
+					"DataQuality_Demo"
+				],
+				"writes": {
+					"flattenModeledValues": false
+				},
+				"writeThrottle": {
+					"enabled": false,
+					"maxBatchSizePerTarget": 1000,
+					"batchDelay": {
+						"duration": 20,
+						"units": "Milliseconds"
+					}
+				},
+				"subscriptions": {
+					"subscriptionRate": {
+						"duration": 1,
+						"units": "Seconds"
+					}
+				},
+				"storeForward": {
+					"enabled": false,
+					"maxEntries": 100,
+					"waitOnFailureInterval": {
+						"duration": 1,
+						"units": "Seconds"
+					}
+				},
+				"settings": {
+					"security": "None",
+					"authentication": {
+						"type": "Anonymous"
+					},
+					"connectTimeoutSeconds": 5,
+					"requestTimeoutMS": 5000,
+					"maxItemsPerRead": 512,
+					"maxItemsPerWrite": 256,
+					"sessionName": "",
+					"identifierMode": "NodeId"
+				}
+			},
+			{
+				"name": "sql",
+				"uri": "jdbc.sqlserver://sqlserver-host:1433",
+				"tags": [
+					"AbstractedPipeline",
+					"TestOnChange",
+					"starter_solution",
+					"ExpandArray",
+					"_testMetricValidation",
+					"DataQuality_Demo"
+				],
+				"writes": {
+					"flattenModeledValues": false
+				},
+				"writeThrottle": {
+					"enabled": false,
+					"maxBatchSizePerTarget": 1000,
+					"batchDelay": {
+						"duration": 20,
+						"units": "Milliseconds"
+					}
+				},
+				"subscriptions": {},
+				"storeForward": {
+					"enabled": false,
+					"maxEntries": 100,
+					"waitOnFailureInterval": {
+						"duration": 1,
+						"units": "Seconds"
+					}
+				},
+				"settings": {
+					"database": "serviceinfo",
+					"username": "highbyte",
+					"strategy": {
+						"type": "default"
+					},
+					"connectString": "password=password"
+				}
+			}
+		],
+		"inputs": [
+			{
+				"name": "BUILD2_ThermostatMultiple",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Branch",
+					"maxDepth": 1,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "BUILD2.ThermostatMultiple"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "Fanuc",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Branch",
+					"maxDepth": 1,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "Fanuc"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "FertilizerDemo_Line1",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Branch",
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"maxDepth": 10,
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "FertilizerDemo.Line1"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "INJECT1",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Branch",
+					"maxDepth": 1,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "INJECT1"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "MTconnect",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Branch",
+					"maxDepth": 1,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "MTconnect"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "MTconnect_Rackspace",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Branch",
+					"maxDepth": 1,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "MTconnect_Rackspace"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "MachineFiller",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Branch",
+					"maxDepth": 1,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "MachineFiller"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "Motor001",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Branch",
+					"maxDepth": 0,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"isComplex": false,
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "Motor{{this.num}}.PLC"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": true,
+					"interval": {
+						"duration": 1,
+						"units": "Days"
+					}
+				},
+				"template": {
+					"type": "Off",
+					"params": [
+						{
+							"name": "num",
+							"pattern": "001-4"
+						}
+					]
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "inline",
+					"model": {
+						"name": "params",
+						"tags": [],
+						"attributes": [
+							{
+								"attributeType": "Internal",
+								"name": "num",
+								"nullable": false,
+								"required": false,
+								"array": false,
+								"defaultValue": "002",
+								"internalType": {
+									"variant": "String"
+								}
+							}
+						],
+						"modelVersion": ""
+					}
+				}
+			},
+			{
+				"name": "Motor001_PLC_Amps",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"type": "Tag",
+					"dataType": "UInt32",
+					"samplingInterval": {
+						"duration": 0,
+						"units": "Seconds"
+					},
+					"isComplex": false,
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "Motor001.PLC.Amps"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "Motor001_PLC_Error",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"type": "Tag",
+					"dataType": "String",
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "Motor001.PLC.Error"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "Motor001_PLC_ID",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"type": "Tag",
+					"dataType": "String",
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "Motor001.PLC.ID"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "Motor001_PLC_Speed",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"type": "Tag",
+					"dataType": "UInt32",
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "Motor001.PLC.Speed"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "Motor001_PLC_Vibration",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"type": "Tag",
+					"dataType": "Real64",
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "Motor001.PLC.Vibration"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "Motor001_PLC_metadata",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Branch",
+					"maxDepth": 0,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"isComplex": true,
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "Motor{{this.motorNum}}.PLC"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "inline",
+					"model": {
+						"name": "params",
+						"tags": [],
+						"attributes": [
+							{
+								"attributeType": "Internal",
+								"name": "motorNum",
+								"nullable": false,
+								"required": false,
+								"array": false,
+								"defaultValue": "002",
+								"internalType": {
+									"variant": "String"
+								}
+							}
+						],
+						"modelVersion": ""
+					}
+				}
+			},
+			{
+				"name": "MotorXXX_PLC_event",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Tag",
+					"maxDepth": 0,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"isComplex": false,
+					"samplingInterval": {
+						"duration": 0,
+						"units": "Seconds"
+					},
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "{{this.assetNum}}.PLC.{{this.metricName}}"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"name": "{{this.assetNum}}_{{this.metricName}}",
+					"type": "Static",
+					"params": [
+						{
+							"name": "assetNum",
+							"pattern": "\"Motor003\""
+						},
+						{
+							"name": "metricName",
+							"pattern": "\"Vibration\""
+						}
+					]
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "inline",
+					"model": {
+						"name": "params",
+						"tags": [],
+						"attributes": [
+							{
+								"attributeType": "Internal",
+								"name": "assetNum",
+								"nullable": false,
+								"required": false,
+								"array": false,
+								"defaultValue": "Motor002",
+								"internalType": {
+									"variant": "String"
+								}
+							},
+							{
+								"attributeType": "Internal",
+								"name": "metricName",
+								"nullable": false,
+								"required": false,
+								"array": false,
+								"defaultValue": "Amps",
+								"internalType": {
+									"variant": "String"
+								}
+							}
+						],
+						"modelVersion": ""
+					}
+				}
+			},
+			{
+				"name": "MotorXXX_PLC_event1",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Tag",
+					"maxDepth": 0,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"isComplex": true,
+					"samplingInterval": {
+						"duration": 0,
+						"units": "Seconds"
+					},
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "Motor{{this.motorNum}}.PLC.{{this.metric}}"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Static",
+					"params": [
+						{
+							"name": "motorNum",
+							"pattern": "001*5,002*5"
+						},
+						{
+							"name": "metric",
+							"pattern": "Amps,Error,Speed,Vibration,ID,Amps,Error,Speed,Vibration,ID"
+						}
+					]
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "MotorXXX_PLC_event_metadata",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Tag",
+					"maxDepth": 0,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"isComplex": true,
+					"samplingInterval": {
+						"duration": 0,
+						"units": "Seconds"
+					},
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "{{this.assetNum}}.PLC.{{this.metricName}}"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"name": "{{this.assetNum}}_{{this.metricName}}",
+					"type": "Static",
+					"params": [
+						{
+							"name": "assetNum",
+							"pattern": "\"Motor003\""
+						},
+						{
+							"name": "metricName",
+							"pattern": "\"Vibration\""
+						}
+					]
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "inline",
+					"model": {
+						"name": "params",
+						"tags": [],
+						"attributes": [
+							{
+								"attributeType": "Internal",
+								"name": "assetNum",
+								"nullable": false,
+								"required": false,
+								"array": false,
+								"defaultValue": "Motor002",
+								"internalType": {
+									"variant": "String"
+								}
+							},
+							{
+								"attributeType": "Internal",
+								"name": "metricName",
+								"nullable": false,
+								"required": false,
+								"array": false,
+								"defaultValue": "Amps",
+								"internalType": {
+									"variant": "String"
+								}
+							}
+						],
+						"modelVersion": ""
+					}
+				}
+			},
+			{
+				"name": "MotorXXX_PLC_event_param",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Tag",
+					"maxDepth": 0,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"isComplex": false,
+					"samplingInterval": {
+						"duration": 0,
+						"units": "Seconds"
+					},
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "{{this.assetNum}}.PLC.{{this.metricName}}"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"name": "{{this.assetNum}}_{{this.metricName}}",
+					"type": "Static",
+					"params": [
+						{
+							"name": "assetNum",
+							"pattern": "\"Motor003\""
+						},
+						{
+							"name": "metricName",
+							"pattern": "\"Vibration\""
+						}
+					]
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "inline",
+					"model": {
+						"name": "params",
+						"tags": [],
+						"attributes": [
+							{
+								"attributeType": "Internal",
+								"name": "assetNum",
+								"nullable": false,
+								"required": false,
+								"array": false,
+								"defaultValue": "Motor002",
+								"internalType": {
+									"variant": "String"
+								}
+							},
+							{
+								"attributeType": "Internal",
+								"name": "metricName",
+								"nullable": false,
+								"required": false,
+								"array": false,
+								"defaultValue": "Amps",
+								"internalType": {
+									"variant": "String"
+								}
+							}
+						],
+						"modelVersion": ""
+					}
+				}
+			},
+			{
+				"name": "MotorXXX_PLC_event_param_blank",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Tag",
+					"maxDepth": 0,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"isComplex": false,
+					"samplingInterval": {
+						"duration": 0,
+						"units": "Seconds"
+					},
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "{{this.assetNum}}.PLC.{{this.metricName}}"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"name": "{{this.assetNum}}_{{this.metricName}}",
+					"type": "Off",
+					"params": [
+						{
+							"name": "assetNum",
+							"pattern": "\"Motor003\""
+						},
+						{
+							"name": "metricName",
+							"pattern": "\"Vibration\""
+						}
+					]
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "MotorXXX_PLC_parametrized",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Branch",
+					"maxDepth": 0,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"isComplex": true,
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "{{this.assetId}}.PLC"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off",
+					"params": [
+						{
+							"name": "assetId",
+							"pattern": "Motor001,Motor002,Motor003,Motor004,Motor005"
+						}
+					]
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "inline",
+					"model": {
+						"name": "params",
+						"tags": [],
+						"attributes": [
+							{
+								"attributeType": "Internal",
+								"name": "assetId",
+								"nullable": false,
+								"required": false,
+								"array": false,
+								"defaultValue": "Motor001",
+								"internalType": {
+									"variant": "String"
+								}
+							}
+						],
+						"modelVersion": ""
+					}
+				}
+			},
+			{
+				"name": "MotorXXX_PLC_template_event",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Tag",
+					"maxDepth": 0,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"isComplex": true,
+					"samplingInterval": {
+						"duration": 0,
+						"units": "Seconds"
+					},
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "{{this.assetId}}.PLC.{{this.sourceMetric}}"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Static",
+					"params": [
+						{
+							"name": "assetId",
+							"pattern": "Motor001*4,Motor002*4,Motor003*4"
+						},
+						{
+							"name": "sourceMetric",
+							"pattern": "Amps,Speed,Vibration,Error,Amps,Speed,Vibration,Error,Amps,Speed,Vibration,Error"
+						},
+						{
+							"name": "contextMetric",
+							"pattern": "amps,speed,vibration,error,amps,speed,vibration,error,amps,speed,vibration,error"
+						}
+					]
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "MotorXXX_PLC_templated2",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Branch",
+					"maxDepth": 0,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"isComplex": true,
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "{{this.assetId}}.PLC"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"name": "{{this.assetId}}",
+					"type": "Static",
+					"params": [
+						{
+							"name": "assetId",
+							"pattern": "Motor001,Motor002,Motor003,Motor004,Motor005"
+						}
+					]
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "MotorXXX_branch",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Branch",
+					"maxDepth": 0,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "{{this.assetId}}.PLC"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false,
+					"interval": {
+						"duration": 1,
+						"units": "Days"
+					}
+				},
+				"template": {
+					"type": "Off",
+					"params": [
+						{
+							"name": "num",
+							"pattern": "001-4"
+						}
+					]
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "inline",
+					"model": {
+						"name": "params",
+						"tags": [],
+						"attributes": [
+							{
+								"attributeType": "Internal",
+								"name": "assetId",
+								"nullable": false,
+								"required": false,
+								"array": false,
+								"defaultValue": "Motor004",
+								"internalType": {
+									"variant": "String"
+								}
+							}
+						],
+						"modelVersion": ""
+					}
+				}
+			},
+			{
+				"name": "PCS_DeltaV_Historian",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Branch",
+					"maxDepth": 1,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "PCS_DeltaV_Historian"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "Packaging",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Branch",
+					"maxDepth": 1,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "Packaging"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "ProductionLine",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Branch",
+					"maxDepth": 1,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "ProductionLine"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "Pump001",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Branch",
+					"maxDepth": 0,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "Pump001.PLC"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "Siemens",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Branch",
+					"maxDepth": 1,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "Siemens"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "Simulator",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Branch",
+					"maxDepth": 1,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "Simulator"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "Simulator_PLC_Cell1_RejectedReason",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"type": "Tag",
+					"dataType": "Auto",
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "Simulator.PLC_Cell1.RejectedReason"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "Tank001",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Branch",
+					"maxDepth": 1,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "Tank001"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "Tutorial",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Branch",
+					"maxDepth": 1,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"isComplex": false,
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "Tutorial"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "browse",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Branch",
+					"maxDepth": 10,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"isComplex": true,
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "FertilizerDemo"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "gene_testing",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Branch",
+					"maxDepth": 1,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "gene_testing"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "read",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"type": "Tag",
+					"samplingInterval": {
+						"duration": 0,
+						"units": "Seconds"
+					},
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "{{this.tag}}"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "inline",
+					"model": {
+						"name": "params",
+						"tags": [],
+						"attributes": [
+							{
+								"attributeType": "Internal",
+								"name": "tag",
+								"nullable": false,
+								"required": false,
+								"array": false,
+								"internalType": {
+									"variant": "String"
+								}
+							}
+						],
+						"modelVersion": ""
+					}
+				}
+			},
+			{
+				"name": "rootInstanceGeneration",
+				"connection": "opc",
+				"type": "opc.tcp",
+				"qualifier": {
+					"dataType": "Auto",
+					"type": "Branch",
+					"maxDepth": 10,
+					"cacheInterval": {
+						"duration": 1,
+						"units": "Hours"
+					},
+					"ignoreBadQuality": false,
+					"browseVariableNodes": false,
+					"isComplex": false,
+					"identifier": {
+						"type": "NodeId",
+						"namespaceIndex": "2",
+						"identifierType": "String",
+						"value": "FertilizerDemo"
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "get_motor001_service_info",
+				"connection": "sql",
+				"type": "jdbc.sqlserver",
+				"qualifier": {
+					"type": "query",
+					"query": "SELECT * FROM [dbo].[lastservice] WHERE [dbo].[lastservice].[machineid] = 'motor001'",
+					"index": {
+						"enabled": false,
+						"indexName": "",
+						"indexValue": ""
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "get_motorxxx_service_info",
+				"connection": "sql",
+				"type": "jdbc.sqlserver",
+				"qualifier": {
+					"type": "query",
+					"query": "SELECT * FROM [dbo].[lastservice] WHERE [dbo].[lastservice].[machineid] = '{{this.assetId}}'",
+					"index": {
+						"enabled": false,
+						"indexName": "",
+						"indexValue": ""
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "inline",
+					"model": {
+						"name": "params",
+						"tags": [],
+						"attributes": [
+							{
+								"attributeType": "Internal",
+								"name": "assetId",
+								"nullable": false,
+								"required": false,
+								"array": false,
+								"defaultValue": "motor002",
+								"internalType": {
+									"variant": "String"
+								}
+							}
+						],
+						"modelVersion": ""
+					}
+				}
+			},
+			{
+				"name": "get_motorxxx_service_info_all",
+				"connection": "sql",
+				"type": "jdbc.sqlserver",
+				"qualifier": {
+					"type": "query",
+					"query": "SELECT * FROM [dbo].[lastservice]",
+					"index": {
+						"enabled": false,
+						"indexName": "",
+						"indexValue": ""
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "EmptyParameters"
+				}
+			},
+			{
+				"name": "get_motorxxx_service_info_dyn",
+				"connection": "sql",
+				"type": "jdbc.sqlserver",
+				"qualifier": {
+					"type": "query",
+					"query": "SELECT * FROM [dbo].[lastservice] WHERE [dbo].[lastservice].[machineid] = '{{this.assetId}}'",
+					"index": {
+						"enabled": false,
+						"indexName": "",
+						"indexValue": ""
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "inline",
+					"model": {
+						"name": "params",
+						"tags": [],
+						"attributes": [
+							{
+								"attributeType": "Internal",
+								"name": "assetId",
+								"nullable": false,
+								"required": false,
+								"array": false,
+								"defaultValue": "motor002",
+								"internalType": {
+									"variant": "String"
+								}
+							}
+						],
+						"modelVersion": ""
+					}
+				}
+			},
+			{
+				"name": "get_tableName_service_info_copy",
+				"connection": "sql",
+				"type": "jdbc.sqlserver",
+				"qualifier": {
+					"type": "query",
+					"query": "SELECT * FROM [dbo].[{{this.tableName}}]",
+					"index": {
+						"enabled": false,
+						"indexName": "",
+						"indexValue": ""
+					}
+				},
+				"cacheLifetime": {
+					"enabled": false
+				},
+				"template": {
+					"type": "Off"
+				},
+				"referenceMap": [],
+				"parameters": {
+					"type": "inline",
+					"model": {
+						"name": "params",
+						"tags": [],
+						"attributes": [
+							{
+								"attributeType": "Internal",
+								"name": "tableName",
+								"nullable": false,
+								"required": false,
+								"array": false,
+								"defaultValue": "lastservice",
+								"internalType": {
+									"variant": "String"
+								}
+							}
+						],
+						"modelVersion": ""
+					}
+				}
+			}
+		],
+		"outputs": [],
+		"modeling": {
+			"models": [
+				{
+					"name": "MetricReading_Int64",
+					"tags": [
+						"_testMetricValidation",
+						"DataQuality_Demo"
+					],
+					"attributes": [
+						{
+							"attributeType": "Internal",
+							"name": "value",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Int64"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "timestamp",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "DateTime"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "quality",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "path",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Modeled",
+							"name": "validation",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"model": "ValidationResult"
+						}
+					],
+					"modelVersion": ""
+				},
+				{
+					"name": "MetricReading_Real64",
+					"tags": [
+						"_testMetricValidation",
+						"DataQuality_Demo"
+					],
+					"attributes": [
+						{
+							"attributeType": "Internal",
+							"name": "value",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Real64"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "timestamp",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "DateTime"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "quality",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "path",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Modeled",
+							"name": "validation",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"model": "ValidationResult"
+						}
+					],
+					"modelVersion": ""
+				},
+				{
+					"name": "MotorSource",
+					"tags": [
+						"AbstractedPipeline",
+						"EventOpcToMqtt",
+						"InfluxTagsEmpty",
+						"_testMetricValidation",
+						"DataQuality_Demo"
+					],
+					"attributes": [
+						{
+							"attributeType": "Internal",
+							"name": "SOURCE_assetId",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Any"
+							}
+						},
+						{
+							"attributeType": "Modeled",
+							"name": "SOURCE_amps",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"model": "MetricReading_Int64"
+						},
+						{
+							"attributeType": "Modeled",
+							"name": "SOURCE_speed",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"model": "MetricReading_Int64"
+						},
+						{
+							"attributeType": "Modeled",
+							"name": "SOURCE_vibration",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"model": "MetricReading_Real64"
+						},
+						{
+							"attributeType": "Internal",
+							"name": "SOURCE_id",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Any"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "SOURCE_error",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Any"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "SOURCE_sampledTime",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Int64"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "SOURCE_sourceTimestamp",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Any"
+							}
+						}
+					],
+					"modelVersion": ""
+				},
+				{
+					"name": "MotorsSourceEvent",
+					"tags": [
+						"AbstractedPipeline",
+						"starter_solution",
+						"_testMetricValidation",
+						"DataQuality_Demo"
+					],
+					"attributes": [
+						{
+							"attributeType": "Internal",
+							"name": "assetId",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Any"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "site",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"defaultValue": "Portland",
+							"internalType": {
+								"variant": "Any"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "area",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"defaultValue": "Area-1",
+							"internalType": {
+								"variant": "Any"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "line",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"defaultValue": "Line-1",
+							"internalType": {
+								"variant": "Any"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "_timestamp",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "DateTime"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "datatype",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Any"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "value",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Any"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "metric",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Any"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "quality",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Any"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "sourcePath",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Any"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "sourceTimestamp",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Any"
+							}
+						},
+						{
+							"attributeType": "Modeled",
+							"name": "validation",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"model": "ValidationResult"
+						}
+					],
+					"modelVersion": ""
+				},
+				{
+					"name": "MotorsWide",
+					"tags": [
+						"AbstractedPipeline",
+						"starter_solution",
+						"_testMetricValidation",
+						"DataQuality_Demo"
+					],
+					"attributes": [
+						{
+							"attributeType": "Internal",
+							"name": "PRODUCT_motorId",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Any"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "PRODUCT_site",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"defaultValue": "Portland",
+							"internalType": {
+								"variant": "Any"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "PRODUCT_area",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"defaultValue": "Area-1",
+							"internalType": {
+								"variant": "Any"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "PRODUCT_line",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"defaultValue": "Line-1",
+							"internalType": {
+								"variant": "Any"
+							}
+						},
+						{
+							"attributeType": "Modeled",
+							"name": "PRODUCT_amps",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"model": "MetricReading_Int64"
+						},
+						{
+							"attributeType": "Modeled",
+							"name": "PRODUCT_speed",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"model": "MetricReading_Int64"
+						},
+						{
+							"attributeType": "Modeled",
+							"name": "PRODUCT_vibration",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"model": "MetricReading_Real64"
+						},
+						{
+							"attributeType": "Internal",
+							"name": "PRODUCT_error",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Any"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "PRODUCT_lastServiceDate",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "DateTime"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "PRODUCT_lastServiceNotes",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "String"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "_timestamp",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "DateTime"
+							}
+						}
+					],
+					"modelVersion": ""
+				},
+				{
+					"name": "SqlSource",
+					"tags": [
+						"AbstractedPipeline",
+						"_testMetricValidation",
+						"DataQuality_Demo"
+					],
+					"attributes": [
+						{
+							"attributeType": "Internal",
+							"name": "SOURCE_machineId",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Any"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "SOURCE_location",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Any"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "SOURCE_lastServiceDate",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Any"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "SOURCE_notes",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Any"
+							}
+						}
+					],
+					"modelVersion": ""
+				},
+				{
+					"name": "ValidationResult",
+					"tags": [
+						"_testMetricValidation",
+						"DataQuality_Demo"
+					],
+					"attributes": [
+						{
+							"attributeType": "Internal",
+							"name": "valid",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Boolean"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "status",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Enum",
+								"enumValues": [
+									"NO_RULES",
+									"NO_DATA",
+									"OUT_OF_RANGE",
+									"WARN",
+									"OK"
+								]
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "min",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Any"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "max",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Any"
+							}
+						},
+						{
+							"attributeType": "Internal",
+							"name": "warn",
+							"nullable": false,
+							"required": false,
+							"array": false,
+							"internalType": {
+								"variant": "Any"
+							}
+						}
+					],
+					"modelVersion": ""
+				}
+			],
+			"instances": [
+				{
+					"name": "MotorSource_Instance_Templated",
+					"tags": [
+						"AbstractedPipeline",
+						"InfluxTagsEmpty",
+						"_testMetricValidation",
+						"DataQuality_Demo"
+					],
+					"model": "MotorSource",
+					"rootValueAs": "Object",
+					"template": {
+						"name": "{{this.assetId}}",
+						"type": "Static",
+						"params": [
+							{
+								"name": "assetId",
+								"pattern": "Motor001,Motor002,Motor003"
+							}
+						]
+					},
+					"executeMode": "V4",
+					"initExpression": "variables.tags = {{Connection.opc.MotorXXX_PLC_parametrized({\"assetId\":\"{{this.assetId}}\"})}} || {};\r\nvariables.asset = {{LookupMap.AssetValidation}}[\"{{this.assetId}}\"] || {};",
+					"attributes": [
+						{
+							"name": "SOURCE_assetId",
+							"expression": {
+								"type": "JavaScript",
+								"expression": "return \"{{this.assetId}}\";"
+							}
+						},
+						{
+							"name": "SOURCE_amps",
+							"expression": {
+								"type": "Reference",
+								"reference": {
+									"type": "Empty"
+								}
+							},
+							"attributes": [
+								{
+									"name": "value",
+									"expression": {
+										"type": "Reference",
+										"reference": {
+											"type": "Input",
+											"name": "MotorXXX_PLC_parametrized",
+											"path": ".Amps.value",
+											"params": {
+												"assetId": "{{this.assetId}}"
+											},
+											"connectionName": "opc"
+										}
+									}
+								},
+								{
+									"name": "timestamp",
+									"expression": {
+										"type": "Reference",
+										"reference": {
+											"type": "Input",
+											"name": "MotorXXX_PLC_parametrized",
+											"path": ".Amps._tagTimestamp",
+											"params": {
+												"assetId": "{{this.assetId}}"
+											},
+											"connectionName": "opc"
+										}
+									}
+								},
+								{
+									"name": "quality",
+									"expression": {
+										"type": "Reference",
+										"reference": {
+											"type": "Input",
+											"name": "MotorXXX_PLC_parametrized",
+											"path": ".Amps._tagQuality",
+											"params": {
+												"assetId": "{{this.assetId}}"
+											},
+											"connectionName": "opc"
+										}
+									}
+								},
+								{
+									"name": "path",
+									"expression": {
+										"type": "Reference",
+										"reference": {
+											"type": "Input",
+											"name": "MotorXXX_PLC_parametrized",
+											"path": ".Amps._tagName",
+											"params": {
+												"assetId": "{{this.assetId}}"
+											},
+											"connectionName": "opc"
+										}
+									}
+								},
+								{
+									"name": "validation",
+									"expression": {
+										"type": "JavaScript",
+										"expression": "const sourceMetric = \"Amps\";\r\nconst contextMetric = \"amps\";\r\nreturn validateMetric(variables.tags[sourceMetric], variables.asset[contextMetric]);"
+									},
+									"attributes": [
+										{
+											"name": "valid",
+											"expression": {
+												"type": "Reference",
+												"reference": {
+													"type": "Empty"
+												}
+											}
+										},
+										{
+											"name": "status",
+											"expression": {
+												"type": "Reference",
+												"reference": {
+													"type": "Empty"
+												}
+											}
+										},
+										{
+											"name": "min",
+											"expression": {
+												"type": "Reference",
+												"reference": {
+													"type": "Empty"
+												}
+											}
+										},
+										{
+											"name": "max",
+											"expression": {
+												"type": "Reference",
+												"reference": {
+													"type": "Empty"
+												}
+											}
+										},
+										{
+											"name": "warn",
+											"expression": {
+												"type": "Reference",
+												"reference": {
+													"type": "Empty"
+												}
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "SOURCE_speed",
+							"expression": {
+								"type": "JavaScript",
+								"expression": "const sourceMetric = \"Speed\";\r\nconst contextMetric = \"speed\";\r\n//const tags = {{Connection.opc.MotorXXX_PLC_parametrized({\"assetId\":\"{{this.assetId}}\"})}} || {};\r\n//const asset = ({{LookupMap.AssetValidation}} || {})[\"{{this.assetId}}\"] || {};\r\nreturn variables.validateMetric(variables.tags[sourceMetric], variables.asset[contextMetric]);"
+							},
+							"attributes": [
+								{
+									"name": "value",
+									"expression": {
+										"type": "Reference",
+										"reference": {
+											"type": "Input",
+											"name": "MotorXXX_PLC_parametrized",
+											"path": ".Speed.value",
+											"params": {
+												"assetId": "{{this.assetId}}"
+											},
+											"connectionName": "opc"
+										}
+									}
+								},
+								{
+									"name": "timestamp",
+									"expression": {
+										"type": "Reference",
+										"reference": {
+											"type": "Input",
+											"name": "MotorXXX_PLC_parametrized",
+											"path": ".Speed._tagTimestamp",
+											"params": {
+												"assetId": "{{this.assetId}}"
+											},
+											"connectionName": "opc"
+										}
+									}
+								},
+								{
+									"name": "quality",
+									"expression": {
+										"type": "Reference",
+										"reference": {
+											"type": "Input",
+											"name": "MotorXXX_PLC_parametrized",
+											"path": ".Speed._tagQuality",
+											"params": {
+												"assetId": "{{this.assetId}}"
+											},
+											"connectionName": "opc"
+										}
+									}
+								},
+								{
+									"name": "path",
+									"expression": {
+										"type": "Reference",
+										"reference": {
+											"type": "Input",
+											"name": "MotorXXX_PLC_parametrized",
+											"path": ".Speed._tagName",
+											"params": {
+												"assetId": "{{this.assetId}}"
+											},
+											"connectionName": "opc"
+										}
+									}
+								},
+								{
+									"name": "validation",
+									"expression": {
+										"type": "JavaScript",
+										"expression": "const sourceMetric = \"Speed\";\r\nconst contextMetric = \"speed\";\r\nreturn validateMetric(variables.tags[sourceMetric], variables.asset[contextMetric]);"
+									},
+									"attributes": [
+										{
+											"name": "valid",
+											"expression": {
+												"type": "Reference",
+												"reference": {
+													"type": "Empty"
+												}
+											}
+										},
+										{
+											"name": "status",
+											"expression": {
+												"type": "Reference",
+												"reference": {
+													"type": "Empty"
+												}
+											}
+										},
+										{
+											"name": "min",
+											"expression": {
+												"type": "Reference",
+												"reference": {
+													"type": "Empty"
+												}
+											}
+										},
+										{
+											"name": "max",
+											"expression": {
+												"type": "Reference",
+												"reference": {
+													"type": "Empty"
+												}
+											}
+										},
+										{
+											"name": "warn",
+											"expression": {
+												"type": "Reference",
+												"reference": {
+													"type": "Empty"
+												}
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "SOURCE_vibration",
+							"expression": {
+								"type": "JavaScript",
+								"expression": "const sourceMetric = \"Vibration\";\r\nconst contextMetric = \"vibration\";\r\n//const tags = {{Connection.opc.MotorXXX_PLC_parametrized({\"assetId\":\"{{this.assetId}}\"})}} || {};\r\n//const asset = ({{LookupMap.AssetValidation}} || {})[\"{{this.assetId}}\"] || {};\r\nreturn variables.validateMetric(variables.tags[sourceMetric], variables.asset[contextMetric]);"
+							},
+							"attributes": [
+								{
+									"name": "value",
+									"expression": {
+										"type": "Reference",
+										"reference": {
+											"type": "Input",
+											"name": "MotorXXX_PLC_parametrized",
+											"path": ".Vibration.value",
+											"params": {
+												"assetId": "{{this.assetId}}"
+											},
+											"connectionName": "opc"
+										}
+									}
+								},
+								{
+									"name": "timestamp",
+									"expression": {
+										"type": "Reference",
+										"reference": {
+											"type": "Input",
+											"name": "MotorXXX_PLC_parametrized",
+											"path": ".Vibration._tagTimestamp",
+											"params": {
+												"assetId": "{{this.assetId}}"
+											},
+											"connectionName": "opc"
+										}
+									}
+								},
+								{
+									"name": "quality",
+									"expression": {
+										"type": "Reference",
+										"reference": {
+											"type": "Input",
+											"name": "MotorXXX_PLC_parametrized",
+											"path": ".Vibration._tagQuality",
+											"params": {
+												"assetId": "{{this.assetId}}"
+											},
+											"connectionName": "opc"
+										}
+									}
+								},
+								{
+									"name": "path",
+									"expression": {
+										"type": "Reference",
+										"reference": {
+											"type": "Input",
+											"name": "MotorXXX_PLC_parametrized",
+											"path": ".Vibration._tagName",
+											"params": {
+												"assetId": "{{this.assetId}}"
+											},
+											"connectionName": "opc"
+										}
+									}
+								},
+								{
+									"name": "validation",
+									"expression": {
+										"type": "JavaScript",
+										"expression": "const sourceMetric = \"Vibration\";\r\nconst contextMetric = \"vibration\";\r\nreturn validateMetric(variables.tags[sourceMetric], variables.asset[contextMetric]);"
+									},
+									"attributes": [
+										{
+											"name": "valid",
+											"expression": {
+												"type": "Reference",
+												"reference": {
+													"type": "Empty"
+												}
+											}
+										},
+										{
+											"name": "status",
+											"expression": {
+												"type": "Reference",
+												"reference": {
+													"type": "Empty"
+												}
+											}
+										},
+										{
+											"name": "min",
+											"expression": {
+												"type": "Reference",
+												"reference": {
+													"type": "Empty"
+												}
+											}
+										},
+										{
+											"name": "max",
+											"expression": {
+												"type": "Reference",
+												"reference": {
+													"type": "Empty"
+												}
+											}
+										},
+										{
+											"name": "warn",
+											"expression": {
+												"type": "Reference",
+												"reference": {
+													"type": "Empty"
+												}
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "SOURCE_id",
+							"expression": {
+								"type": "Reference",
+								"reference": {
+									"type": "Empty"
+								}
+							}
+						},
+						{
+							"name": "SOURCE_error",
+							"expression": {
+								"type": "Reference",
+								"reference": {
+									"type": "Input",
+									"name": "MotorXXX_PLC_parametrized",
+									"path": ".Error.value",
+									"params": {
+										"assetId": "{{this.assetId}}"
+									},
+									"connectionName": "opc"
+								}
+							}
+						},
+						{
+							"name": "SOURCE_sampledTime",
+							"expression": {
+								"type": "JavaScript",
+								"expression": "return {{System.Internal.DateTime}}.getTime()/1000"
+							}
+						},
+						{
+							"name": "SOURCE_sourceTimestamp",
+							"expression": {
+								"type": "Reference",
+								"reference": {
+									"type": "Empty"
+								}
+							}
+						}
+					],
+					"parameters": {
+						"type": "EmptyParameters"
+					}
+				},
+				{
+					"name": "SqlSource_Instance",
+					"tags": [
+						"AbstractedPipeline",
+						"_testMetricValidation",
+						"DataQuality_Demo"
+					],
+					"model": "SqlSource",
+					"rootValueAs": "Object",
+					"template": {
+						"name": "{{this.assetId}}",
+						"type": "Off",
+						"params": [
+							{
+								"name": "test",
+								"pattern": "123"
+							}
+						]
+					},
+					"executeMode": "V4",
+					"initExpression": "",
+					"attributes": [
+						{
+							"name": "SOURCE_machineId",
+							"expression": {
+								"type": "Reference",
+								"reference": {
+									"type": "Input",
+									"name": "get_motorxxx_service_info",
+									"path": "[0].machineid",
+									"params": {
+										"assetId": "{{this.assetId}}"
+									},
+									"connectionName": "sql"
+								}
+							}
+						},
+						{
+							"name": "SOURCE_location",
+							"expression": {
+								"type": "Reference",
+								"reference": {
+									"type": "Input",
+									"name": "get_motorxxx_service_info",
+									"path": "[0].location",
+									"params": {
+										"assetId": "{{this.assetId}}"
+									},
+									"connectionName": "sql"
+								}
+							}
+						},
+						{
+							"name": "SOURCE_lastServiceDate",
+							"expression": {
+								"type": "Reference",
+								"reference": {
+									"type": "Input",
+									"name": "get_motorxxx_service_info",
+									"path": "[0].lastservicedate",
+									"params": {
+										"assetId": "{{this.assetId}}"
+									},
+									"connectionName": "sql"
+								}
+							}
+						},
+						{
+							"name": "SOURCE_notes",
+							"expression": {
+								"type": "Reference",
+								"reference": {
+									"type": "Input",
+									"name": "get_motorxxx_service_info",
+									"path": "[0].Notes",
+									"params": {
+										"assetId": "{{this.assetId}}"
+									},
+									"connectionName": "sql"
+								}
+							}
+						}
+					],
+					"parameters": {
+						"type": "inline",
+						"model": {
+							"name": "params",
+							"tags": [],
+							"attributes": [
+								{
+									"attributeType": "Internal",
+									"name": "assetId",
+									"nullable": false,
+									"required": false,
+									"array": false,
+									"defaultValue": "motor002",
+									"internalType": {
+										"variant": "String"
+									}
+								}
+							],
+							"modelVersion": ""
+						}
+					}
+				}
+			]
+		},
+		"conditions": [],
+		"functions": [
+			{
+				"name": "functions",
+				"description": "",
+				"function": "// ValidationResult: applies a rule to a plain value. Knows nothing about sources.\r\nfunction validateMetric(value, rule) {\r\n  function ruleField(name) {\r\n    return rule && rule[name] != null ? rule[name] : null;\r\n  }\r\n  function validation(valid, status) {\r\n    return {\r\n      valid: valid,\r\n      status: status,\r\n      min: ruleField(\"min\"),\r\n      max: ruleField(\"max\"),\r\n      warn: ruleField(\"warn\"),\r\n      allowed: ruleField(\"allowed\")\r\n    };\r\n  }\r\n\r\n  if (value == null) return validation(false, \"NO_DATA\");\r\n  if (!rule) return validation(false, \"NO_RULES\");\r\n\r\n  if (rule.allowed) {\r\n    const isAllowed = rule.allowed.indexOf(value) !== -1;\r\n    return validation(isAllowed, isAllowed ? \"OK\" : \"NOT_ALLOWED\");\r\n  }\r\n\r\n  const inRange = (rule.min == null || value >= rule.min) &&\r\n                  (rule.max == null || value <= rule.max);\r\n  let status = \"OUT_OF_RANGE\";\r\n  if (inRange) {\r\n    status = (rule.warn != null && value >= rule.warn) ? \"WARN\" : \"OK\";\r\n  }\r\n  return validation(inRange, status);\r\n}"
+			}
+		],
+		"tags": [
+			{
+				"name": "_testMetricValidation"
+			},
+			{
+				"name": "DataQuality_Demo",
+				"description": "Data quality demo: metric validation rules, motor source models and pipelines"
+			}
+		],
+		"pipelines": [
+			{
+				"name": "ErrorOperator",
+				"tags": [
+					"AbstractedPipeline",
+					"_testMetricValidation",
+					"DataQuality_Demo"
+				],
+				"inputStages": [
+					"Transform"
+				],
+				"stages": [
+					{
+						"name": "Transform",
+						"display": {
+							"position": {
+								"x": 339,
+								"y": 2
+							}
+						},
+						"description": "",
+						"config": {
+							"type": ".JavaScriptTransformConfig",
+							"transformExpression": "stage.setValue(event.value);"
+						},
+						"outputs": []
+					}
+				],
+				"trackActivity": true,
+				"queueSize": 10000,
+				"triggers": [
+					{
+						"name": "CallableTrigger",
+						"display": {
+							"position": {
+								"x": -472,
+								"y": -1
+							}
+						},
+						"description": "",
+						"config": {
+							"type": ".TriggerCallable",
+							"enabled": false,
+							"parameters": {
+								"type": "EmptyParameters"
+							}
+						}
+					}
+				],
+				"errorHandler": {
+					"type": "default"
+				}
+			},
+			{
+				"name": "motorXxxServiceRecords_eventInput_dq",
+				"description": "Request motor asset telemetry and last service records. Format request body as {\"assetId\":\"001\"} where the assetId value can range from \"001\" and above.",
+				"tags": [
+					"AbstractedPipeline",
+					"starter_solution",
+					"mcp",
+					"_testMetricValidation",
+					"DataQuality_Demo"
+				],
+				"inputStages": [
+					"Filter"
+				],
+				"stages": [
+					{
+						"name": "Filter",
+						"display": {
+							"position": {
+								"x": 240,
+								"y": 0
+							}
+						},
+						"description": "",
+						"config": {
+							"type": ".AttributeFilterConfig",
+							"filterOption": "include",
+							"filterList": [
+								{
+									"filterType": "exactPathFilter",
+									"filterText": "MOVE_TO_METADATA"
+								}
+							],
+							"retainAsMetadata": true,
+							"metadataKey": "_sourceEvent"
+						},
+						"outputs": [
+							"GetValidationRules"
+						]
+					},
+					{
+						"name": "Mqtt",
+						"display": {
+							"position": {
+								"x": 1590,
+								"y": 0
+							}
+						},
+						"description": "",
+						"config": {
+							"type": ".DynamicWriteConfig",
+							"failureOutputs": [],
+							"connectionReference": "{{Connection.mqtt}}",
+							"eventPath": "",
+							"connectionType": "mqtt",
+							"qualifier": {
+								"topic": "event/Enterprise/{{this.site}}/{{this.area}}/{{this.line}}/{{event.name}}/{{event.metadata.parameters.contextMetric}}",
+								"qos": 0,
+								"namedRoot": false,
+								"retained": false,
+								"breakupArrays": false,
+								"type": "Tag"
+							},
+							"qualifierExpression": "",
+							"writeReturn": "ignore"
+						},
+						"outputs": []
+					},
+					{
+						"name": "GetValidationRules",
+						"display": {
+							"position": {
+								"x": 690,
+								"y": 0
+							}
+						},
+						"description": "",
+						"config": {
+							"type": ".ReadConfig",
+							"failureOutputs": [],
+							"reference": {
+								"type": "LookupMap",
+								"name": "AssetValidation",
+								"path": ".{{event.metadata.parameters.assetId}}"
+							},
+							"handleGoodNoData": false,
+							"goodNoDataOutputs": []
+						},
+						"outputs": [
+							"ModelMetric"
+						]
+					},
+					{
+						"name": "ModelMetric",
+						"display": {
+							"position": {
+								"x": 1140,
+								"y": 0
+							}
+						},
+						"description": "",
+						"config": {
+							"type": ".ModelConfig",
+							"model": "MotorsSourceEvent",
+							"objectName": "{{event.metadata.parameters.assetId}}",
+							"initExpression": "",
+							"attributes": [
+								{
+									"name": "assetId",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.metadata.parameters.assetId"
+									}
+								},
+								{
+									"name": "site",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.site"
+									}
+								},
+								{
+									"name": "area",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.area"
+									}
+								},
+								{
+									"name": "line",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.value.line"
+									}
+								},
+								{
+									"name": "_timestamp",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": ""
+									}
+								},
+								{
+									"name": "datatype",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": ""
+									}
+								},
+								{
+									"name": "value",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.metadata._sourceEvent.value"
+									}
+								},
+								{
+									"name": "metric",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.metadata.parameters.contextMetric"
+									}
+								},
+								{
+									"name": "quality",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.metadata._sourceEvent._tagQuality"
+									}
+								},
+								{
+									"name": "sourcePath",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.metadata._sourceEvent._tagName"
+									}
+								},
+								{
+									"name": "sourceTimestamp",
+									"expression": {
+										"type": "PipelineStageReference",
+										"stageReference": "event.metadata._sourceEvent._tagTimestamp"
+									}
+								},
+								{
+									"name": "validation",
+									"expression": {
+										"type": "JavaScript",
+										"expression": "return validateMetric(event.metadata._sourceEvent.value, event.value[event.metadata.parameters.contextMetric]);"
+									},
+									"attributes": [
+										{
+											"name": "valid",
+											"expression": {
+												"type": "PipelineStageReference",
+												"stageReference": ""
+											}
+										},
+										{
+											"name": "status",
+											"expression": {
+												"type": "PipelineStageReference",
+												"stageReference": ""
+											}
+										},
+										{
+											"name": "min",
+											"expression": {
+												"type": "PipelineStageReference",
+												"stageReference": ""
+											}
+										},
+										{
+											"name": "max",
+											"expression": {
+												"type": "PipelineStageReference",
+												"stageReference": ""
+											}
+										},
+										{
+											"name": "warn",
+											"expression": {
+												"type": "PipelineStageReference",
+												"stageReference": ""
+											}
+										}
+									]
+								}
+							],
+							"expandArray": false
+						},
+						"outputs": [
+							"Mqtt"
+						]
+					}
+				],
+				"trackActivity": true,
+				"queueSize": 10000000,
+				"triggers": [
+					{
+						"name": "EventTrigger",
+						"display": {
+							"position": {
+								"x": -450,
+								"y": 0
+							}
+						},
+						"description": "",
+						"config": {
+							"type": ".TriggerEvent",
+							"enabled": true,
+							"reference": {
+								"type": "Input",
+								"name": "MotorXXX_PLC_template_event",
+								"path": "",
+								"params": {},
+								"connectionName": "opc"
+							},
+							"outputMode": "ALL"
+						}
+					}
+				],
+				"errorHandler": {
+					"type": "default"
+				}
+			},
+			{
+				"name": "motorXxxServiceRecords_template_event_dq",
+				"description": "Request motor asset telemetry and last service records. Format request body as {\"assetId\":\"001\"} where the assetId value can range from \"001\" and above.",
+				"tags": [
+					"AbstractedPipeline",
+					"starter_solution",
+					"mcp",
+					"_testMetricValidation",
+					"DataQuality_Demo"
+				],
+				"inputStages": [
+					"GetSql"
+				],
+				"stages": [
+					{
+						"name": "GetSql",
+						"display": {
+							"position": {
+								"x": 345,
+								"y": 0
+							}
+						},
+						"description": "",
+						"config": {
+							"type": ".MergeReadConfig",
+							"failureOutputs": [
+								"Error_3"
+							],
+							"keyReferences": [
+								{
+									"location": "inline",
+									"key": "Source1",
+									"reference": {
+										"type": "Instance",
+										"name": "SqlSource_Instance",
+										"path": "",
+										"params": {
+											"assetId": "{{event.value.SOURCE_assetId}}"
+										}
+									}
+								}
+							],
+							"inputValueLocation": "inline",
+							"inputValueKey": "eventIn"
+						},
+						"outputs": [
+							"DataProduct"
+						]
+					},
+					{
+						"name": "DataProduct",
+						"display": {
+							"position": {
+								"x": 795,
+								"y": -67
+							}
+						},
+						"description": "",
+						"config": {
+							"type": ".ModelConfig",
+							"model": "MotorsWide",
+							"objectName": "{{event.value.SOURCE_assetId}}",
+							"initExpression": "",
+							"attributes": [
+								{
+									"name": "PRODUCT_motorId",
+									"expression": {
+										"type": "JavaScript",
+										"expression": "return event.value.SOURCE_assetId"
+									}
+								},
+								{
+									"name": "PRODUCT_site",
+									"expression": {
+										"type": "JavaScript",
+										"expression": "return System.Variables.Site;"
+									}
+								},
+								{
+									"name": "PRODUCT_area",
+									"expression": {
+										"type": "JavaScript",
+										"expression": "return System.Variables.Area;"
+									}
+								},
+								{
+									"name": "PRODUCT_line",
+									"expression": {
+										"type": "JavaScript",
+										"expression": "return System.Variables.Line;"
+									}
+								},
+								{
+									"name": "PRODUCT_amps",
+									"expression": {
+										"type": "JavaScript",
+										"expression": "return event.value.SOURCE_amps;"
+									}
+								},
+								{
+									"name": "PRODUCT_speed",
+									"expression": {
+										"type": "JavaScript",
+										"expression": "return event.value.SOURCE_speed;"
+									}
+								},
+								{
+									"name": "PRODUCT_vibration",
+									"expression": {
+										"type": "JavaScript",
+										"expression": "return event.value.SOURCE_vibration;"
+									}
+								},
+								{
+									"name": "PRODUCT_error",
+									"expression": {
+										"type": "JavaScript",
+										"expression": "return event.value.SOURCE_error;"
+									}
+								},
+								{
+									"name": "PRODUCT_lastServiceDate",
+									"expression": {
+										"type": "JavaScript",
+										"expression": "return event.value.SOURCE_lastServiceDate;"
+									}
+								},
+								{
+									"name": "PRODUCT_lastServiceNotes",
+									"expression": {
+										"type": "JavaScript",
+										"expression": "return event.value.SOURCE_notes;"
+									}
+								},
+								{
+									"name": "_timestamp",
+									"expression": {
+										"type": "JavaScript",
+										"expression": "return System.Internal.DateTime;"
+									}
+								}
+							],
+							"expandArray": false
+						},
+						"outputs": [
+							"Mqtt"
+						]
+					},
+					{
+						"name": "Error_3",
+						"display": {
+							"position": {
+								"x": 795,
+								"y": 67
+							}
+						},
+						"description": "",
+						"config": {
+							"type": ".ErrorConfig",
+							"errorMessage": "Error {{event}}"
+						},
+						"outputs": []
+					},
+					{
+						"name": "Mqtt",
+						"display": {
+							"position": {
+								"x": 1245,
+								"y": -67
+							}
+						},
+						"description": "",
+						"config": {
+							"type": ".DynamicWriteConfig",
+							"failureOutputs": [],
+							"connectionReference": "{{Connection.mqtt}}",
+							"eventPath": "",
+							"connectionType": "mqtt",
+							"qualifier": {
+								"qos": 0,
+								"namedRoot": false,
+								"retained": false,
+								"breakupArrays": false,
+								"topic": "enterprise/{{this.PRODUCT_site}}/{{this.PRODUCT_area}}/{{this.PRODUCT_line}}/{{this.PRODUCT_motorId}}",
+								"type": "Tag"
+							},
+							"qualifierExpression": "",
+							"writeReturn": "ignore"
+						},
+						"outputs": []
+					}
+				],
+				"trackActivity": true,
+				"queueSize": 10000,
+				"triggers": [
+					{
+						"name": "EventTrigger",
+						"display": {
+							"position": {
+								"x": -555,
+								"y": 0
+							}
+						},
+						"description": "",
+						"config": {
+							"type": ".TriggerEvent",
+							"enabled": true,
+							"reference": {
+								"type": "Instance",
+								"name": "MotorSource_Instance_Templated",
+								"path": "",
+								"params": {}
+							},
+							"outputMode": "ALL"
+						}
+					}
+				],
+				"errorHandler": {
+					"type": "external",
+					"reference": "{{Pipeline.ErrorOperator}}"
+				}
+			}
+		],
+		"namespace": [],
+		"lookupMap": [
+			{
+				"name": "AssetValidation",
+				"tags": [
+					"_testMetricValidation",
+					"DataQuality_Demo"
+				],
+				"primaryKey": "motorId",
+				"source": {
+					"type": "static",
+					"rows": [
+						{
+							"motorId": "Motor001",
+							"sqlMachineId": "motor001",
+							"opcBranch": "Motor001.PLC",
+							"site": "Portland",
+							"area": "Area-1",
+							"line": "Line-1",
+							"enabled": true,
+							"amps": {
+								"min": 20,
+								"max": 24,
+								"warn": 23
+							},
+							"speed": {
+								"min": 0,
+								"max": 1800,
+								"warn": 1750
+							},
+							"vibration": {
+								"min": 70,
+								"max": 73,
+								"warn": 72.2
+							}
+						},
+						{
+							"motorId": "Motor002",
+							"sqlMachineId": "motor002",
+							"opcBranch": "Motor002.PLC",
+							"site": "Portland",
+							"area": "Area-1",
+							"line": "Line-1",
+							"enabled": true,
+							"amps": {
+								"min": 20,
+								"max": 24,
+								"warn": 23
+							},
+							"speed": {
+								"min": 0,
+								"max": 1800,
+								"warn": 1750
+							},
+							"vibration": {
+								"min": 70,
+								"max": 73,
+								"warn": 72.2
+							}
+						},
+						{
+							"motorId": "Motor003",
+							"sqlMachineId": "motor003",
+							"opcBranch": "Motor003.PLC",
+							"site": "Portland",
+							"area": "Area-1",
+							"line": "Line-1",
+							"enabled": true,
+							"amps": {
+								"min": 20,
+								"max": 24,
+								"warn": 23
+							},
+							"speed": {
+								"min": 0,
+								"max": 1800,
+								"warn": 1750
+							},
+							"vibration": {
+								"min": 70,
+								"max": 73,
+								"warn": 72.2
+							}
+						},
+						{
+							"motorId": "Motor004",
+							"sqlMachineId": "motor004",
+							"opcBranch": "Motor004.PLC",
+							"site": "Portland",
+							"area": "Area-1",
+							"line": "Line-1",
+							"enabled": true,
+							"amps": {
+								"min": 20,
+								"max": 24,
+								"warn": 23
+							},
+							"speed": {
+								"min": 0,
+								"max": 1800,
+								"warn": 1750
+							},
+							"vibration": {
+								"min": 70,
+								"max": 73,
+								"warn": 72.2
+							}
+						},
+						{
+							"motorId": "Motor005",
+							"sqlMachineId": "motor005",
+							"opcBranch": "Motor005.PLC",
+							"site": "Portland",
+							"area": "Area-1",
+							"line": "Line-1",
+							"enabled": true,
+							"amps": {
+								"min": 20,
+								"max": 24,
+								"warn": 23
+							},
+							"speed": {
+								"min": 0,
+								"max": 1800,
+								"warn": 1750
+							},
+							"vibration": {
+								"min": 70,
+								"max": 73,
+								"warn": 72.2
+							}
+						}
+					]
+				}
+			}
+		],
+		"servers": {
+			"i3x": {
+				"historyReadPipeline": {
+					"type": "Empty"
+				},
+				"writePipeline": {
+					"type": "Empty"
+				}
+			}
+		}
+	},
+	"network": {
+		"groups": [],
+		"hubs": []
+	}
+}
